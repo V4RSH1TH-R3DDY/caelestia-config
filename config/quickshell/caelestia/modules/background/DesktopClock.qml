@@ -2,9 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Effects
-import QtQuick.Layouts
 import Caelestia.Config
-import Caelestia.I18n
 import qs.components
 import qs.services
 
@@ -16,13 +14,35 @@ Item {
     required property real absY
 
     property real clockScale: Config.background.desktopClock.scale
+    readonly property int dotPitch: Math.max(4, Math.round(Tokens.font.headline.medium.pointSize * clockScale * 0.65))
+    readonly property real dotSize: dotPitch * 0.66
+    readonly property string timeText: `${String(Time.hours).padStart(2, "0")}:${String(Time.minutes).padStart(2, "0")}:${String(Time.seconds).padStart(2, "0")}`
+    readonly property string dateText: `${ordinalDay(Time.date.getDate())} ${Time.format("MMM").toLowerCase()}, ${Time.format("yyyy")}`
+    readonly property var glyphs: ({
+        "0": ["01110", "10001", "10001", "10001", "10001", "10001", "01110"],
+        "1": ["00100", "01100", "00100", "00100", "00100", "00100", "01110"],
+        "2": ["01110", "10001", "00001", "00010", "00100", "01000", "11111"],
+        "3": ["11110", "00001", "00001", "01110", "00001", "00001", "11110"],
+        "4": ["00010", "00110", "01010", "10010", "11111", "00010", "00010"],
+        "5": ["11111", "10000", "10000", "11110", "00001", "00001", "11110"],
+        "6": ["01110", "10000", "10000", "11110", "10001", "10001", "01110"],
+        "7": ["11111", "00001", "00010", "00100", "01000", "01000", "01000"],
+        "8": ["01110", "10001", "10001", "01110", "10001", "10001", "01110"],
+        "9": ["01110", "10001", "10001", "01111", "00001", "00001", "01110"],
+        ":": ["0", "0", "1", "0", "1", "0", "0"]
+    })
     readonly property bool bgEnabled: Config.background.desktopClock.background.enabled
     readonly property bool blurEnabled: bgEnabled && Config.background.desktopClock.background.blur && !GameMode.enabled
     readonly property bool invertColors: Config.background.desktopClock.invertColors
     readonly property bool useLightSet: Colours.light ? !invertColors : invertColors
     readonly property color safePrimary: useLightSet ? Colours.palette.m3primaryContainer : Colours.palette.m3primary
-    readonly property color safeSecondary: useLightSet ? Colours.palette.m3secondaryContainer : Colours.palette.m3secondary
-    readonly property color safeTertiary: useLightSet ? Colours.palette.m3tertiaryContainer : Colours.palette.m3tertiary
+    readonly property color dotColour: invertColors ? Colours.palette.m3surface : Colours.palette.m3onSurface
+
+    function ordinalDay(day: int): string {
+        const suffixes = ["th", "st", "nd", "rd"];
+        const suffix = day >= 11 && day <= 13 ? "th" : (suffixes[day % 10] ?? "th");
+        return `${day}${suffix}`;
+    }
 
     implicitWidth: layout.implicitWidth + (Tokens.padding.large * 4 * root.clockScale)
     implicitHeight: layout.implicitHeight + (Tokens.padding.extraLargeIncreased * root.clockScale)
@@ -71,81 +91,57 @@ Item {
             layer.enabled: root.blurEnabled
         }
 
-        RowLayout {
+        Column {
             id: layout
 
             anchors.centerIn: parent
-            spacing: Tokens.spacing.large * root.clockScale
+            spacing: Tokens.spacing.medium * root.clockScale
 
-            RowLayout {
-                spacing: Tokens.spacing.small
+            Row {
+                anchors.horizontalCenter: parent.horizontalCenter
+                spacing: root.dotPitch * 0.7
 
-                StyledText {
-                    text: Time.hourStr
-                    font: Tokens.font.clock.size(Tokens.font.headline.medium.pointSize * 3 * root.clockScale).weight(Font.Bold).build()
-                    color: root.safePrimary
-                }
+                Repeater {
+                    model: root.timeText.length
 
-                StyledText {
-                    text: ":"
-                    font: Tokens.font.clock.size(Tokens.font.headline.medium.pointSize * 3 * root.clockScale).build()
-                    color: root.safeTertiary
-                    opacity: 0.8
-                    Layout.topMargin: -Tokens.padding.large * 1.5 * root.clockScale
-                }
+                    Item {
+                        id: glyph
 
-                StyledText {
-                    text: Time.minuteStr
-                    font: Tokens.font.clock.size(Tokens.font.headline.medium.pointSize * 3 * root.clockScale).weight(Font.Bold).build()
-                    color: root.safeSecondary
-                }
+                        required property int index
+                        readonly property string character: root.timeText[index]
+                        readonly property var pattern: root.glyphs[character]
+                        readonly property int columns: pattern[0].length
 
-                Loader {
-                    asynchronous: true
-                    Layout.alignment: Qt.AlignTop
-                    Layout.topMargin: Tokens.padding.large * 1.4 * root.clockScale
+                        width: (columns - 1) * root.dotPitch + root.dotSize
+                        height: (pattern.length - 1) * root.dotPitch + root.dotSize
 
-                    active: Units.twelveHourClock
-                    visible: active
+                        Repeater {
+                            model: glyph.pattern.length * glyph.columns
 
-                    sourceComponent: StyledText {
-                        text: Time.amPmStr
-                        font: Tokens.font.clock.size(Tokens.font.title.medium.pointSize * root.clockScale).build()
-                        color: root.safeSecondary
+                            Rectangle {
+                                required property int index
+
+                                readonly property int row: Math.floor(index / glyph.columns)
+                                readonly property int column: index % glyph.columns
+
+                                x: column * root.dotPitch
+                                y: row * root.dotPitch
+                                width: root.dotSize
+                                height: width
+                                radius: width / 2
+                                visible: glyph.pattern[row][column] === "1"
+                                color: glyph.character === ":" ? root.safePrimary : root.dotColour
+                            }
+                        }
                     }
                 }
             }
 
-            StyledRect {
-                Layout.fillHeight: true
-                Layout.preferredWidth: 4 * root.clockScale
-                Layout.topMargin: Tokens.spacing.large * root.clockScale
-                Layout.bottomMargin: Tokens.spacing.large * root.clockScale
-                radius: Tokens.rounding.full
-                color: root.safePrimary
-                opacity: 0.8
-            }
-
-            ColumnLayout {
-                spacing: 0
-
-                StyledText {
-                    text: Time.format("MMMM").toUpperCase()
-                    font: Tokens.font.clock.size(Tokens.font.title.medium.pointSize * root.clockScale).letterSpacing(4).weight(Font.Bold).build()
-                    color: root.safeSecondary
-                }
-
-                StyledText {
-                    text: Time.format("dd")
-                    font: Tokens.font.clock.size(Tokens.font.headline.medium.pointSize * root.clockScale).letterSpacing(2).weight(Font.Medium).build()
-                    color: root.safePrimary
-                }
-
-                StyledText {
-                    text: Time.format("dddd")
-                    font: Tokens.font.clock.size(Tokens.font.body.large.pointSize * root.clockScale).letterSpacing(2).build()
-                    color: root.safeSecondary
-                }
+            StyledText {
+                anchors.horizontalCenter: parent.horizontalCenter
+                text: root.dateText
+                font: Tokens.font.label.builders.large.family("IBM Plex Sans").size(18 * root.clockScale).build()
+                color: root.dotColour
             }
         }
     }

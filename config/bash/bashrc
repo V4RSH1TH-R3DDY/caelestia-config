@@ -78,6 +78,8 @@ fi
 
 if [[ ${BLE_VERSION-} && -t 0 && -t 1 && -t 2 ]]; then
     bleopt complete_auto_complete=1
+    bleopt complete_auto_delay=180
+    bleopt complete_auto_complete_opts=syntax-disabled:suppress-inside-line:suppress-after-complete
     if declare -F __fzf_history__ >/dev/null; then
         ble-import -d integration/fzf-key-bindings
     fi

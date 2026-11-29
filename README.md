@@ -30,7 +30,22 @@ For the terminal, install Kitty, Starship, eza, fzf, Zoxide, Direnv, fd, bat, an
 | Super + K | Caelestia panels |
 | Ctrl + Super + Alt + R | Restart Caelestia |
 
-The Caelestia accent applies to Catppuccin Mocha in dark mode. Select it with `caelestia scheme set -n catppuccin -f mocha -m dark` if the restored desktop uses a different palette.
+## Color presets
+
+The Nothing-inspired preset uses near-black surfaces, white text, a red accent, and Doto for the dashboard clock. Install Doto after restoring the dots. [Doto font](https://fonts.google.com/specimen/Doto)
+
+```bash
+# Near-black and red with a dot-matrix clock
+caelestia scheme set -n catppuccin -f mocha -m dark -v neutral
+
+# Cyan with the monospace clock
+caelestia scheme set -n catppuccin -f mocha -m dark -v tonalspot
+
+# Dark Green
+caelestia scheme set -n darkgreen -f hard -m dark -v tonalspot
+```
+
+Kitty reads the active Caelestia scheme when it starts. The theme hook in `config/caelestia/cli.json` also updates open Kitty windows whenever you apply a scheme.
 
 ## Update the shell
 

@@ -15,6 +15,9 @@ Singleton {
     property bool showPreview
     property string scheme
     property string flavour
+    property string variant
+    readonly property bool dotMatrix: scheme === "catppuccin" && flavour === "mocha" && variant === "neutral" && !currentLight
+    readonly property string paletteDirectory: `${Quickshell.env("XDG_CONFIG_HOME") || `${Paths.home}/.config`}/caelestia`
     readonly property bool light: showPreview ? previewLight : currentLight
     property bool currentLight
     property bool previewLight
@@ -66,45 +69,16 @@ Singleton {
         if (!isPreview) {
             root.scheme = scheme.name;
             flavour = scheme.flavour;
+            variant = scheme.variant ?? "";
             currentLight = scheme.mode === "light";
         } else {
             previewLight = scheme.mode === "light";
         }
 
         if (scheme.name === "catppuccin" && scheme.flavour === "mocha" && scheme.mode === "dark") {
-            Object.assign(scheme.colours, {
-                primary: "20bafb",
-                onPrimary: "081016",
-                primaryContainer: "16394a",
-                onPrimaryContainer: "b2e7ff",
-                primaryFixed: "b2e7ff",
-                primaryFixedDim: "20bafb",
-                onPrimaryFixed: "081016",
-                onPrimaryFixedVariant: "16394a",
-                inversePrimary: "00658c",
-                surfaceTint: "20bafb",
-                secondary: "a6bdc9",
-                onSecondary: "172b34",
-                secondaryContainer: "2c414b",
-                onSecondaryContainer: "d8e5eb",
-                tertiary: "8eafc2",
-                onTertiary: "132b38",
-                tertiaryContainer: "2a4554",
-                onTertiaryContainer: "dcebf3",
-                background: "101010",
-                surface: "131313",
-                surfaceContainerLowest: "0b0b0b",
-                surfaceContainerLow: "191919",
-                surfaceContainer: "202020",
-                surfaceContainerHigh: "292929",
-                surfaceContainerHighest: "343434",
-                surfaceVariant: "303030",
-                onBackground: "e6e6e6",
-                onSurface: "e6e6e6",
-                onSurfaceVariant: "b7b7b7",
-                outline: "8b8b8b",
-                outlineVariant: "414141"
-            });
+            const overrides = scheme.variant === "neutral" ? neutralMochaColours.text() : mochaColours.text();
+            if (overrides)
+                Object.assign(scheme.colours, JSON.parse(overrides));
         }
 
         for (const [name, colour] of Object.entries(scheme.colours)) {
@@ -112,6 +86,9 @@ Singleton {
             if (colours.hasOwnProperty(propName))
                 colours[propName] = `#${colour}`;
         }
+
+        if (!isPreview)
+            root.requestReloadHyprRules();
     }
 
     function setMode(mode: string): void {
@@ -127,7 +104,13 @@ Singleton {
             rule = "keyword layerrule %1 %2, match:namespace caelestia-drawers";
             trEnabled = transparency.enabled ? 1 : 0;
         }
-        Hypr.extras.batchMessage([rule.arg("blur").arg(trEnabled), rule.arg("ignore_alpha").arg(Math.max(0, transparency.base - 0.03))]);
+        const commands = [rule.arg("blur").arg(trEnabled), rule.arg("ignore_alpha").arg(Math.max(0, transparency.base - 0.03))];
+        if (Hypr.usingLua && root.scheme) {
+            const active = `0xff${String(root.current.m3primary).slice(1)}`;
+            const inactive = `0xff${String(root.current.m3outlineVariant).slice(1)}`;
+            commands.push(`eval hl.config({ general = { col = { active_border = "${active}", inactive_border = "${inactive}" } } })`);
+        }
+        Hypr.extras.batchMessage(commands);
     }
 
     function requestReloadHyprRules(): void {
@@ -147,6 +130,22 @@ Singleton {
         }
 
         target: Hypr
+    }
+
+    FileView {
+        id: mochaColours
+
+        path: `${root.paletteDirectory}/mocha-colours.json`
+        blockLoading: true
+        printErrors: false
+    }
+
+    FileView {
+        id: neutralMochaColours
+
+        path: `${root.paletteDirectory}/mocha-neutral-colours.json`
+        blockLoading: true
+        printErrors: false
     }
 
     FileView {

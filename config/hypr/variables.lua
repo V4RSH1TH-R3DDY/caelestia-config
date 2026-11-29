@@ -44,8 +44,8 @@ return {
   windowOpacity              = 0.95,
   windowRounding             = 15,
   windowBorderSize           = 1,
-  activeWindowBorderColour   = "rgba(" .. scheme.primary .. "e6)",
-  inactiveWindowBorderColour = "rgba(" .. scheme.onSurfaceVariant .. "11)",
+  activeWindowBorderColour   = "0xff" .. scheme.primary,
+  inactiveWindowBorderColour = "0xff" .. scheme.outlineVariant,
 
   -- Misc
   volumeStep                 = 10,

@@ -23,10 +23,6 @@ hl.config({
     },
     general = {
         border_size = 3,
-        col = {
-            active_border = "0xff20bafb",
-            inactive_border = "0xff414141",
-        },
         gaps_in = 5,
         gaps_out = 8,
         snap = {
@@ -85,5 +81,3 @@ hl.unbind("SUPER + C")
 hl.bind("SUPER + C", hl.dsp.window.close())
 hl.unbind("SUPER + Q")
 hl.bind("SUPER + Q", hl.dsp.exec_cmd("kitty"))
-hl.unbind("SUPER + M")
-hl.bind("SUPER + M", hl.dsp.exec_cmd("spotify"))

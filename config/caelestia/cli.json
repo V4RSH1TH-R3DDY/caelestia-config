@@ -1,0 +1,14 @@
+{
+    "theme": {
+        "postHook": "python3 \"${XDG_CONFIG_HOME:-$HOME/.config}/caelestia/kitty-colours.py\" --apply"
+    },
+    "toggles": {
+        "music": {
+            "spotify": {
+                "command": [
+                    "spotify"
+                ]
+            }
+        }
+    }
+}

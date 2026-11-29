@@ -10,6 +10,8 @@ import qs.services
 Item {
     id: root
 
+    readonly property var clockFont: Colours.dotMatrix ? Tokens.font.clock.family("Doto") : Tokens.font.clock
+
     anchors.top: parent.top
     anchors.bottom: parent.bottom
     implicitWidth: Tokens.sizes.dashboard.dateTimeWidth
@@ -25,7 +27,7 @@ Item {
             Layout.alignment: Qt.AlignHCenter
             text: Time.hourStr
             color: Colours.palette.m3secondary
-            font: Tokens.font.clock.size(28).weight(Font.DemiBold).build()
+            font: root.clockFont.size(28).weight(Colours.dotMatrix ? Font.Bold : Font.DemiBold).build()
         }
 
         StyledText {
@@ -40,7 +42,7 @@ Item {
             Layout.alignment: Qt.AlignHCenter
             text: Time.minuteStr
             color: Colours.palette.m3secondary
-            font: Tokens.font.clock.size(28).weight(Font.DemiBold).build()
+            font: root.clockFont.size(28).weight(Colours.dotMatrix ? Font.Bold : Font.DemiBold).build()
         }
 
         Loader {
@@ -66,7 +68,7 @@ Item {
             sourceComponent: StyledText {
                 text: Time.format("ss")
                 color: Colours.palette.m3secondary
-                font: Tokens.font.clock.size(28).weight(Font.DemiBold).build()
+                font: root.clockFont.size(28).weight(Colours.dotMatrix ? Font.Bold : Font.DemiBold).build()
             }
         }
 

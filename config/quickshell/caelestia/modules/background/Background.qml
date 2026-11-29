@@ -64,6 +64,7 @@ Variants {
             active: Config.background.desktopClock.enabled
 
             anchors.margins: Tokens.padding.extraLargeIncreased
+            anchors.topMargin: state === "top-center" ? Math.max(anchors.margins, parent.height * 0.2 - height / 2) : anchors.margins
             anchors.leftMargin: Tokens.padding.extraLargeIncreased + Tokens.sizes.bar.innerWidth + Math.max(Tokens.padding.small, Config.border.thickness)
 
             state: Config.background.desktopClock.position

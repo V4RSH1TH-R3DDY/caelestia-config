@@ -36,7 +36,20 @@
         }
     },
     "background": {
-        "wallpaperEnabled": true
+        "wallpaperEnabled": true,
+        "desktopClock": {
+            "enabled": true,
+            "position": "top-center",
+            "scale": 0.72,
+            "background": {
+                "enabled": false,
+                "blur": false,
+                "opacity": 0.93
+            },
+            "shadow": {
+                "enabled": false
+            }
+        }
     },
     "bar": {
         "activeWindow": {
