@@ -18,29 +18,23 @@ ColumnLayout {
 
     spacing: Tokens.spacing.largeIncreased
 
-    Clock {
-        Layout.alignment: Qt.AlignHCenter
-        Layout.topMargin: Tokens.padding.large
-        centerScale: root.centerScale
+    Item {
+        Layout.fillHeight: true
     }
 
-    StyledText {
+    DotMatrixClock {
         Layout.alignment: Qt.AlignHCenter
 
-        text: Time.format("dddd • d MMM").toUpperCase()
-        color: Colours.palette.m3onSurface
-        font: Tokens.font.title.builders.medium.weight(Font.DemiBold).build()
-    }
-
-    ProfilePic {
-        Layout.alignment: Qt.AlignHCenter
-        Layout.topMargin: Tokens.spacing.extraExtraLarge * root.centerScale
-        Layout.bottomMargin: Tokens.spacing.extraLarge * root.centerScale
-        centerWidth: root.centerWidth
+        spacing: Tokens.spacing.medium
+        dotPitch: Math.max(1, Math.floor(root.centerWidth / 35))
+        datePointSize: Math.max(11, 20 * root.centerScale)
+        dotColour: Colours.palette.m3onSurface
+        accentColour: Colours.palette.m3primary
     }
 
     PasswordInput {
         Layout.alignment: Qt.AlignHCenter
+        Layout.topMargin: Tokens.spacing.extraLarge
         centerScale: Math.max(0.8, root.centerScale)
         centerWidth: root.centerWidth
         lock: root.lock
@@ -49,5 +43,9 @@ ColumnLayout {
     StateMessage {
         Layout.fillWidth: true
         pam: root.lock.pam
+    }
+
+    Item {
+        Layout.fillHeight: true
     }
 }
