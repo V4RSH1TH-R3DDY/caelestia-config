@@ -1,0 +1,36 @@
+# Minimalist: dir, git branch (+dirty mark), duration if slow, then a prompt char.
+add_newline = false
+command_timeout = 500
+
+format = """$directory$git_branch$git_status$cmd_duration$character"""
+
+[directory]
+truncation_length = 2
+truncate_to_repo = true
+style = "bold cyan"
+format = "[$path]($style) "
+
+[git_branch]
+symbol = ""
+style = "dimmed white"
+format = "[$branch]($style)"
+
+[git_status]
+style = "dimmed white"
+format = "[$modified$staged$untracked$conflicted$ahead_behind]($style) "
+modified = "*"
+staged = "+"
+untracked = "?"
+conflicted = "!"
+ahead = "↑"
+behind = "↓"
+diverged = "↕"
+
+[cmd_duration]
+min_time = 3000
+style = "dimmed yellow"
+format = "[$duration]($style) "
+
+[character]
+success_symbol = "[❯](cyan)"
+error_symbol = "[❯](red)"

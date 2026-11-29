@@ -4,7 +4,6 @@ import QtQuick
 import Caelestia.Components
 import Caelestia.Config
 import Caelestia.I18n
-import Caelestia.Services
 import qs.components
 import qs.components.controls
 import qs.components.widgets
@@ -39,10 +38,6 @@ Item {
         onTriggered: Players.active?.positionChanged()
     }
 
-    ServiceRef {
-        service: Audio.beatTracker
-    }
-
     CircularProgress {
         id: prog
 
@@ -54,11 +49,6 @@ Item {
         startAngle: -90 - sweepAngle / 2
         sweepAngle: Tokens.sizes.dashboard.mediaProgressSweep
         value: root.playerProgress
-
-        wavy: true
-        waveFrequency: 8
-        waveDuration: 2000
-        wavePaused: !Players.active?.isPlaying
     }
 
     CoverArt {
@@ -122,8 +112,6 @@ Item {
     }
 
     ButtonRow {
-        id: controls
-
         anchors.top: artist.bottom
         anchors.left: parent.left
         anchors.right: parent.right
@@ -159,23 +147,5 @@ Item {
             disabled: !Players.active?.canGoNext
             onClicked: Players.active?.next()
         }
-    }
-
-    AnimatedImage {
-        id: bongocat
-
-        anchors.top: controls.bottom
-        anchors.bottom: parent.bottom
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.topMargin: Tokens.spacing.small
-        anchors.bottomMargin: Tokens.padding.large
-        anchors.margins: Tokens.padding.extraLargeIncreased
-
-        playing: Players.active?.isPlaying ?? false
-        speed: Audio.beatTracker.bpm / Config.general.mediaGifSpeedAdjustment // qmllint disable unresolved-type
-        source: Paths.absolutePath(Config.paths.mediaGif)
-        asynchronous: true
-        fillMode: AnimatedImage.PreserveAspectFit
     }
 }

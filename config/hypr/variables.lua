@@ -9,7 +9,7 @@ return {
   terminal                   = "foot",
   browser                    = "firefox",
   editor                     = "codium",
-  fileExplorer               = "thunar",
+  fileExplorer               = "dolphin",
   audioSettings              = "pwvucontrol",
 
   -- Touchpad
@@ -37,8 +37,8 @@ return {
   -- Gaps
   workspaceGaps              = 20,
   windowGapsIn               = 5,
-  windowGapsOut              = 10,
-  singleWindowGapsOut        = 20,
+  windowGapsOut              = 8,
+  singleWindowGapsOut        = 8,
 
   -- Window styling
   windowOpacity              = 0.95,

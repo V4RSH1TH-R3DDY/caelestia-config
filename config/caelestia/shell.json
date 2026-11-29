@@ -1,5 +1,36 @@
 {
     "appearance": {
+        "anim": {
+            "durations": {
+                "scale": 0.8695652173913044
+            }
+        },
+        "deformScale": 0,
+        "font": {
+            "body": {
+                "family": "IBM Plex Sans"
+            },
+            "clock": "JetBrainsMono Nerd Font Mono",
+            "headline": {
+                "family": "IBM Plex Sans"
+            },
+            "label": {
+                "family": "IBM Plex Sans"
+            },
+            "title": {
+                "family": "IBM Plex Sans"
+            },
+            "workspaces": "JetBrainsMono Nerd Font Mono"
+        },
+        "padding": {
+            "scale": 0.9
+        },
+        "rounding": {
+            "scale": 0
+        },
+        "spacing": {
+            "scale": 0.85
+        },
         "transparency": {
             "enabled": false
         }
@@ -9,7 +40,7 @@
     },
     "bar": {
         "activeWindow": {
-            "compact": false,
+            "compact": true,
             "inverted": false,
             "showOnHover": false
         },
@@ -19,7 +50,7 @@
             "showIcon": false,
             "showSeconds": false
         },
-        "persistent": true,
+        "persistent": false,
         "popouts": {
             "activeWindow": false,
             "statusIcons": true,
@@ -29,7 +60,7 @@
             "brightness": false,
             "volume": false
         },
-        "showOnHover": false,
+        "showOnHover": true,
         "statusIcons": [
             {
                 "enabled": true,
@@ -66,13 +97,18 @@
         },
         "workspaces": {
             "activeIndicator": true,
-            "activeTrail": true,
+            "activeTrail": false,
             "occupiedBg": false,
             "perMonitor": false,
             "showUnoccupied": false,
             "showWindows": true,
             "showWindowsOnSpecialWorkspaces": true
         }
+    },
+    "border": {
+        "rounding": 0,
+        "smoothing": 1,
+        "thickness": 0
     },
     "dashboard": {
         "showOnHover": false

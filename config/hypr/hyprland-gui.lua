@@ -7,10 +7,12 @@ hl.env("XCURSOR_SIZE", "15")
 -- Settings
 hl.config({
     decoration = {
+        active_opacity = 1.0,
         blur = {
             enabled = false,
         },
         rounding = 0,
+        rounding_power = 2.1,
         shadow = {
             enabled = false,
         },
@@ -20,12 +22,13 @@ hl.config({
         no_update_news = true,
     },
     general = {
-        border_size = 2,
+        border_size = 3,
         col = {
-            active_border = "0xff1c71d8",
-            inactive_border = "0xffff0033",
+            active_border = "0xff20bafb",
+            inactive_border = "0xff414141",
         },
-        gaps_out = 10,
+        gaps_in = 5,
+        gaps_out = 8,
         snap = {
             enabled = true,
             window_gap = 5,
@@ -57,7 +60,7 @@ hl.curve("ease", { type = "bezier", points = { {0.25, 0.1}, {0.25, 1.0} } })
 hl.animation({
     leaf = "global",
     enabled = true,
-    speed = 2.0,
+    speed = 2.0 / 1.15,
     bezier = "ease",
 })
 
@@ -73,7 +76,7 @@ hl.monitor({
 
 -- Keybinds
 hl.unbind("SUPER + T")
-hl.bind("SUPER + T", hl.dsp.exec_cmd("zed"))
+hl.bind("SUPER + T", hl.dsp.exec_cmd("obsidian"))
 hl.unbind("SUPER + W")
 hl.bind("SUPER + B", hl.dsp.exec_cmd("firefox"))
 hl.unbind("SUPER + E")

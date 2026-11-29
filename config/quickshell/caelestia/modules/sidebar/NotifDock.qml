@@ -1,8 +1,6 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import QtQuick.Layouts
-import Quickshell
 import Quickshell.Widgets
 import Caelestia.Config
 import Caelestia.I18n
@@ -75,8 +73,6 @@ Item {
     }
 
     ClippingRectangle {
-        id: clipRect
-
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: title.bottom
@@ -92,28 +88,10 @@ Item {
             active: opacity > 0
             opacity: root.notifCount > 0 ? 0 : 1
 
-            sourceComponent: ColumnLayout {
-                spacing: Tokens.spacing.extraLarge
-
-                Image {
-                    asynchronous: true
-                    source: Paths.absolutePath(Config.paths.noNotifsPic)
-                    fillMode: Image.PreserveAspectFit
-                    sourceSize.width: clipRect.width * 0.8 * ((QsWindow.window as QsWindow)?.devicePixelRatio ?? 1)
-
-                    layer.enabled: true
-                    layer.effect: Colouriser {
-                        colorizationColor: Colours.palette.m3outlineVariant
-                        brightness: 1
-                    }
-                }
-
-                StyledText {
-                    Layout.alignment: Qt.AlignHCenter
-                    text: Tr.tr("All up to date!")
-                    color: Colours.palette.m3outlineVariant
-                    font: Tokens.font.headline.builders.small.width(90).build()
-                }
+            sourceComponent: StyledText {
+                text: Tr.tr("No notifications")
+                color: Colours.palette.m3outline
+                font: Tokens.font.body.medium
             }
 
             Behavior on opacity {

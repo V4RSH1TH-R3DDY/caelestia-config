@@ -1,0 +1,85 @@
+#
+# ~/.bashrc
+#
+
+# If not running interactively, don't do anything
+[[ $- != *i* ]] && return
+
+if [[ -t 0 && -t 1 && -t 2 && -z ${BLE_VERSION-} ]]; then
+    for blesh_script in "${XDG_DATA_HOME:-$HOME/.local/share}/blesh/ble.sh" /usr/share/blesh/ble.sh; do
+        if [[ -r $blesh_script ]]; then
+            source "$blesh_script" --attach=none
+            break
+        fi
+    done
+    unset blesh_script
+fi
+
+alias ls='ls --color=auto'
+alias grep='grep --color=auto'
+PS1='[\u@\h \W]\$ '
+
+
+export PATH="$HOME/.local/bin:$HOME/.kilo/bin:$HOME/.opencode/bin:$PATH"
+
+# Match the interactive prompt and tools configured in Fish.
+if [[ -d "$HOME/.local/npm/bin" && ":$PATH:" != *":$HOME/.local/npm/bin:"* ]]; then
+    export PATH="$HOME/.local/npm/bin:$PATH"
+fi
+
+if command -v eza >/dev/null; then
+    alias ls='eza --icons --group-directories-first --grid'
+fi
+alias l='ls' ll='ls -l' la='ls -a' lla='ls -la'
+
+alias lg='lazygit'
+alias gd='git diff' ga='git add .' gc='git commit -am' gl='git log'
+alias gs='git status' gst='git stash' gsp='git stash pop'
+alias gp='git push' gpl='git pull' gsw='git switch' gsm='git switch main'
+alias gb='git branch' gbd='git branch -d' gco='git checkout' gsh='git show'
+
+if ! declare -p BASH_COMPLETION_VERSINFO >/dev/null 2>&1; then
+    for completion_script in /usr/share/bash-completion/bash_completion "${XDG_DATA_HOME:-$HOME/.local/share}/bash-completion/bash_completion"; do
+        if [[ -r $completion_script ]]; then
+            source "$completion_script"
+            break
+        fi
+    done
+    unset completion_script
+fi
+
+if command -v fzf >/dev/null; then
+    if command -v fd >/dev/null; then
+        export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git'
+        export FZF_ALT_C_COMMAND='fd --type d --hidden --exclude .git'
+    else
+        export FZF_DEFAULT_COMMAND="rg --files --hidden -g '!.git'"
+    fi
+    export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+    export FZF_DEFAULT_OPTS='--height=40% --layout=reverse --border=none --info=inline-right --prompt="❯ " --pointer="▸" --marker="+" --color=fg:#d9d9d9,bg:-1,hl:#20bafb,fg+:#ffffff,bg+:#202020,hl+:#20bafb,info:#414141,prompt:#20bafb,pointer:#20bafb,marker:#fb0079,border:#414141'
+    export FZF_CTRL_T_OPTS="--preview 'bat --color=always --style=plain --line-range=:200 {} 2>/dev/null || eza -1 --icons --color=always {}' --preview-window=right:50%:wrap"
+    export FZF_CTRL_R_OPTS='--preview "echo {}" --preview-window=down:3:wrap:hidden --bind=ctrl-/:toggle-preview'
+    export FZF_ALT_C_OPTS="--preview 'eza -1 --icons --color=always {}'"
+    source <(fzf --bash)
+fi
+
+command -v direnv >/dev/null && eval "$(direnv hook bash)"
+command -v zoxide >/dev/null && eval "$(zoxide init bash --cmd cd)"
+if command -v starship >/dev/null; then
+    if [[ ${TERM-} == foot || ${TERM-} == foot-extra ]]; then
+        # Mark prompts for Foot's Ctrl+Shift+Z/X navigation.
+        __foot_mark_prompt() {
+            printf '\033]133;A\a'
+        }
+        starship_precmd_user_func=__foot_mark_prompt
+    fi
+    eval "$(starship init bash)"
+fi
+
+if [[ ${BLE_VERSION-} && -t 0 && -t 1 && -t 2 ]]; then
+    bleopt complete_auto_complete=1
+    if declare -F __fzf_history__ >/dev/null; then
+        ble-import -d integration/fzf-key-bindings
+    fi
+    ble-attach
+fi

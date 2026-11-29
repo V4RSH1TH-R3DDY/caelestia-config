@@ -142,7 +142,7 @@ CustomMouseArea {
                     anchors.centerIn: parent
                     text: grid.title
                     color: Colours.palette.m3primary
-                    font: Tokens.font.title.builders.small.capitalisation(Font.Capitalize).build()
+                    font: Tokens.font.title.builders.medium.family("Cormorant Garamond").size(20).weight(Font.DemiBold).capitalisation(Font.Capitalize).build()
                 }
             }
 

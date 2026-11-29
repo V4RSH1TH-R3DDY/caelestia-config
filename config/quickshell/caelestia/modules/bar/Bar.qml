@@ -107,16 +107,7 @@ ColumnLayout {
         id: repeater
 
         model: ScriptModel {
-            values: {
-                const list = root.Config.bar.entries.values.filter(e => e.enabled);
-                // Coucou's status goes just before the status icons.
-                const at = list.findIndex(e => e.id === "statusIcons");
-                list.splice(at < 0 ? list.length : at, 0, {
-                    id: "coucou",
-                    enabled: true
-                });
-                return list;
-            }
+            values: root.Config.bar.entries.values.filter(e => e.enabled)
         }
 
         DelegateChooser {
