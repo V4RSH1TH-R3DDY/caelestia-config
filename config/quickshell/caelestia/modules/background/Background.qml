@@ -57,6 +57,8 @@ Variants {
             }
         }
 
+        PluginHost {}
+
         Loader {
             id: clockLoader
 

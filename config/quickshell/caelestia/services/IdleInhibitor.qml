@@ -3,15 +3,17 @@ pragma Singleton
 import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
+import qs.services
 
 Singleton {
     id: root
 
     property alias enabled: props.enabled
+    readonly property bool active: enabled && !BatterySaver.enabled
     readonly property alias enabledSince: props.enabledSince
 
-    onEnabledChanged: {
-        if (enabled)
+    onActiveChanged: {
+        if (active)
             props.enabledSince = new Date();
     }
 
@@ -25,7 +27,7 @@ Singleton {
     }
 
     IdleInhibitor {
-        enabled: props.enabled
+        enabled: root.active
         window: PanelWindow {
             implicitWidth: 0
             implicitHeight: 0
@@ -36,7 +38,7 @@ Singleton {
 
     IpcHandler {
         function isEnabled(): bool {
-            return props.enabled;
+            return root.active;
         }
 
         function toggle(): void {

@@ -95,6 +95,10 @@ Singleton {
         Quickshell.execDetached(["caelestia", "scheme", "set", "--notify", "-m", mode]);
     }
 
+    function hyprColour(colour: color): string {
+        return `rgb(${colour.toString().slice(1)})`;
+    }
+
     function reloadHyprRules(): void {
         let rule, trEnabled;
         if (Hypr.usingLua) {
@@ -109,6 +113,16 @@ Singleton {
             const active = `0xff${String(root.current.m3primary).slice(1)}`;
             const inactive = `0xff${String(root.current.m3outlineVariant).slice(1)}`;
             commands.push(`eval hl.config({ general = { col = { active_border = "${active}", inactive_border = "${inactive}" } } })`);
+
+            const expo = {
+                bg_col: hyprColour(root.current.m3surfaceContainerLowest),
+                border_color: hyprColour(root.current.m3outlineVariant),
+                border_color_current: hyprColour(root.current.m3primary),
+                border_color_focus: hyprColour(root.current.m3primary),
+                border_color_hover: hyprColour(root.current.m3outline)
+            };
+            const options = Object.entries(expo).map(([key, value]) => `${key} = "${value}"`).join(", ");
+            commands.push(`eval for _, plugin in ipairs(hl.get_loaded_plugins()) do if plugin.name == "hyprexpo" then hl.config({ plugin = { hyprexpo = { ${options} } } }) break end end`);
         }
         Hypr.extras.batchMessage(commands);
     }

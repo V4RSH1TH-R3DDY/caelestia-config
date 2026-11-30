@@ -60,16 +60,6 @@ hl.animation({
     bezier = "ease",
 })
 
--- Monitors
-hl.monitor({
-    output = "eDP-1",
-    disabled = false,
-    mode = "1920x1080@144.00Hz",
-    position = "0x0",
-    scale = 1,
-    cm = "srgb",
-})
-
 -- Keybinds
 hl.unbind("SUPER + T")
 hl.bind("SUPER + T", hl.dsp.exec_cmd("obsidian"))

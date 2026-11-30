@@ -1,0 +1,108 @@
+{
+    "runners": [
+        {
+            "id": "codex",
+            "label": "Codex",
+            "command": [
+                "codex"
+            ],
+            "resume": [
+                "codex",
+                "resume"
+            ],
+            "promptArgs": [
+                "--",
+                "{prompt}"
+            ]
+        },
+        {
+            "id": "claude",
+            "label": "Claude Code",
+            "command": [
+                "claude"
+            ],
+            "resume": [
+                "claude",
+                "--resume"
+            ],
+            "promptArgs": [
+                "--",
+                "{prompt}"
+            ]
+        },
+        {
+            "id": "opencode",
+            "label": "OpenCode",
+            "command": [
+                "opencode"
+            ],
+            "resume": [
+                "opencode",
+                "--continue"
+            ],
+            "promptArgs": [
+                "--prompt={prompt}"
+            ]
+        }
+    ],
+    "layouts": [
+        {
+            "id": "coding",
+            "label": "Coding",
+            "apps": [
+                [
+                    "kitty",
+                    "nvim",
+                    "."
+                ],
+                [
+                    "firefox",
+                    "--new-window",
+                    "about:blank"
+                ],
+                [
+                    "kitty"
+                ],
+                [
+                    "kitty"
+                ]
+            ]
+        },
+        {
+            "id": "research",
+            "label": "Research",
+            "apps": [
+                [
+                    "firefox",
+                    "--new-window",
+                    "about:blank"
+                ],
+                [
+                    "kitty"
+                ],
+                [
+                    "kitty"
+                ]
+            ]
+        },
+        {
+            "id": "writing",
+            "label": "Writing",
+            "apps": [
+                [
+                    "kitty",
+                    "nvim",
+                    "."
+                ],
+                [
+                    "firefox",
+                    "--new-window",
+                    "about:blank"
+                ],
+                [
+                    "kitty"
+                ]
+            ]
+        }
+    ]
+}

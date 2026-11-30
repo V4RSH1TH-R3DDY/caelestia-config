@@ -138,6 +138,7 @@ return {
   kbShowSidebar              = "SUPER + N",
   kbClearNotifs              = "CTRL + ALT + C",
   kbShowPanels               = "SUPER + K",
+  kbAgents                   = "SUPER + A",
   kbLock                     = "SUPER + L",
   kbRestoreLock              = "SUPER + ALT + L",
   kbSleep                    = "SUPER + SHIFT + L",

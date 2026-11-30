@@ -39,7 +39,9 @@ Singleton {
     }
 
     function incrementVolume(amount: real): void {
-        setVolume(volume + (amount || GlobalConfig.services.audioIncrement));
+        const limit = Math.min(1, GlobalConfig.services.maxVolume);
+        if (volume < limit)
+            setVolume(Math.min(limit, volume + (amount || GlobalConfig.services.audioIncrement)));
     }
 
     function decrementVolume(amount: real): void {

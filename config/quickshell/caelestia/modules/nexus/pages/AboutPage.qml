@@ -12,9 +12,6 @@ import qs.modules.nexus.common
 PageBase {
     id: root
 
-    // Plugin support is not wired up yet; always 0 for now
-    readonly property int pluginCount: 0
-
     property string quickshellVersion
     property string cliVersion
 
@@ -152,8 +149,8 @@ PageBase {
         InfoRow {
             first: true
             last: true
-            label: Tr.tr("Loaded plugins")
-            value: root.pluginCount.toString()
+            label: Tr.tr("Enabled widget plugins")
+            value: Plugins.enabledCount.toString()
         }
     }
 }

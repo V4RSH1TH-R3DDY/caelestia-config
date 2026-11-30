@@ -50,20 +50,9 @@ if type(overrides) == "table" then
     end
 end
 
--- Default monitor conf
-hl.monitor({
-    output   = "eDP-1",
-    mode     = "preferred",
-    position = "auto",
-    scale    = 1,
-})
+-- Portable defaults for any output without a local rule.
+hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
 
-hl.monitor({
-    output = "HDMI-A-1",
-    mode = "1920x1080@75",
-    position = "1920x0",
-    scale = 1,
-})
 -- Configs
 require("hyprland.env")
 require("hyprland.general")
@@ -83,3 +72,11 @@ require("hypr-user")
 
 -- HyprMod managed settings
 require("hyprland-gui")
+
+-- This machine's display layout takes precedence over generic and GUI settings.
+local monitorOverrides = hypr .. "/monitors.local.lua"
+local monitorFile = io.open(monitorOverrides)
+if monitorFile then
+    monitorFile:close()
+    dofile(monitorOverrides)
+end

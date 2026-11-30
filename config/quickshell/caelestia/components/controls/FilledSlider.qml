@@ -9,6 +9,7 @@ Slider {
     id: root
 
     required property string icon
+    property real boostFrom: -1
     property real oldValue
     property bool initialized
 
@@ -27,6 +28,22 @@ Slider {
 
             color: Colours.palette.m3secondary
             radius: parent.radius
+        }
+
+        Rectangle {
+            visible: root.boostFrom > root.from && root.boostFrom < root.to
+            width: parent.width
+            height: visible ? root.width / 2 + (root.availableHeight - root.width) * (root.to - root.boostFrom) / (root.to - root.from) : 0
+            color: Qt.alpha(Colours.palette.m3error, 0.22)
+            topLeftRadius: parent.radius
+            topRightRadius: parent.radius
+
+            Rectangle {
+                anchors.bottom: parent.bottom
+                width: parent.width
+                height: 2
+                color: Colours.palette.m3error
+            }
         }
     }
 

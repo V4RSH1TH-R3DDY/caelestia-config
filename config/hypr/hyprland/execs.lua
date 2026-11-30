@@ -25,6 +25,9 @@ hl.on("hyprland.start", function()
     -- Forward bluetooth media commands to MPRIS
     hl.exec_cmd("mpris-proxy")
 
+    -- Load enabled Hyprland plugins.
+    hl.exec_cmd("command -v hyprpm >/dev/null && hyprpm reload")
+
     -- Start shell
     hl.exec_cmd("caelestia shell -d")
 

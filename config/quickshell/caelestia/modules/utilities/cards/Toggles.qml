@@ -132,6 +132,24 @@ StyledRect {
                     }
                 }
                 DelegateChoice {
+                    roleValue: "focusMode"
+                    delegate: Toggle {
+                        icon: "timer"
+                        Accessible.name: Tr.tr("Focus Mode (25 minutes)")
+                        checked: FocusMode.active
+                        onClicked: FocusMode.toggle()
+                    }
+                }
+                DelegateChoice {
+                    roleValue: "batterySaver"
+                    delegate: Toggle {
+                        icon: "battery_saver"
+                        Accessible.name: Tr.tr("Battery Saver")
+                        checked: BatterySaver.enabled
+                        onClicked: BatterySaver.enabled = !BatterySaver.enabled
+                    }
+                }
+                DelegateChoice {
                     roleValue: "dnd"
                     delegate: Toggle {
                         icon: "notifications_off"

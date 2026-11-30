@@ -36,20 +36,23 @@
         }
     },
     "background": {
-        "wallpaperEnabled": true,
         "desktopClock": {
+            "background": {
+                "blur": false,
+                "enabled": false,
+                "opacity": 0.93
+            },
             "enabled": true,
             "position": "top-center",
             "scale": 0.72,
-            "background": {
-                "enabled": false,
-                "blur": false,
-                "opacity": 0.93
-            },
             "shadow": {
                 "enabled": false
             }
-        }
+        },
+        "visualiser": {
+            "enabled": true
+        },
+        "wallpaperEnabled": true
     },
     "bar": {
         "activeWindow": {
@@ -124,7 +127,24 @@
         "thickness": 0
     },
     "dashboard": {
-        "showOnHover": false
+        "dragThreshold": 40,
+        "showClockSeconds": true,
+        "showOnHover": true,
+        "showWeather": false
+    },
+    "general": {
+        "apps": {
+            "explorer": [
+                "dolphin"
+            ],
+            "playback": [
+                "/usr/bin/vlc",
+                "--started-from-file"
+            ],
+            "terminal": [
+                "kitty"
+            ]
+        }
     },
     "launcher": {
         "actionPrefix": "/",
@@ -137,6 +157,7 @@
         }
     },
     "services": {
+        "maxVolume": 1.5,
         "gpuType": "Nvidia"
     },
     "sidebar": {
@@ -174,6 +195,14 @@
             {
                 "enabled": false,
                 "id": "vpn"
+            },
+            {
+                "enabled": true,
+                "id": "batterySaver"
+            },
+            {
+                "enabled": true,
+                "id": "focusMode"
             }
         ]
     }

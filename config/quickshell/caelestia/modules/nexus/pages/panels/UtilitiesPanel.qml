@@ -127,6 +127,22 @@ PageBase {
         }
 
         ToggleRow {
+            text: Tr.tr("Focus Mode")
+            subtext: Tr.tr("Show the 25-minute focus toggle")
+            disabled: !Config.utilities.cards.quickToggles
+            checked: root.isToggleOn("focusMode")
+            onToggled: root.setToggleOn("focusMode", checked)
+        }
+
+        ToggleRow {
+            text: Tr.tr("Battery Saver")
+            subtext: Tr.tr("Show the toggle for pausing Keep Awake and the wallpaper visualiser")
+            disabled: !Config.utilities.cards.quickToggles
+            checked: root.isToggleOn("batterySaver")
+            onToggled: root.setToggleOn("batterySaver", checked)
+        }
+
+        ToggleRow {
             text: Tr.tr("Do not disturb")
             subtext: Tr.tr("Silence notifications")
             disabled: !Config.utilities.cards.quickToggles

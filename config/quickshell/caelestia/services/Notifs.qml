@@ -17,7 +17,7 @@ Singleton {
 
     property list<NotifData> list: []
     readonly property list<NotifData> notClosed: list.filter(n => !n.closed)
-    readonly property list<NotifData> popups: list.filter(n => n.popup)
+    readonly property list<NotifData> popups: FocusMode.active ? [] : list.filter(n => n.popup)
     property alias dnd: props.dnd
 
     property bool loaded
@@ -31,7 +31,7 @@ Singleton {
     }
 
     function shouldShowPopup(): bool {
-        if (props.dnd || ShellState.anySidebarOpen())
+        if (props.dnd || FocusMode.active || ShellState.anySidebarOpen())
             return false;
         if (GlobalConfig.notifs.fullscreen === NotifsFullscreen.Off && hasFullscreen())
             return false;

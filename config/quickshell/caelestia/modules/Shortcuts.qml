@@ -5,11 +5,13 @@ import Caelestia
 import qs.components.misc
 import qs.services
 import qs.modules.nexus
+import qs.modules.agents
 
 Scope {
     id: root
 
     property bool launcherInterrupted
+    property ShellScreen agentsScreen
     readonly property bool hasFullscreen: Hypr.focusedWorkspace?.toplevels.values.some(t => t.lastIpcObject.fullscreen > 1) ?? false
 
     // qmllint disable unresolved-type
@@ -18,6 +20,35 @@ Scope {
         name: "nexus"
         description: "Open nexus"
         onPressed: WindowFactory.create()
+    }
+
+    function toggleAgents(): void {
+        if (agentDrawer.active && agentDrawer.item.open) {
+            agentDrawer.item.open = false;
+            return;
+        }
+
+        const focused = Hypr.focusedMonitor?.name;
+        const screen = Screens.screens.find(screen => screen.name === focused) ?? Screens.screens[0];
+        if (screen) {
+            root.agentsScreen = screen;
+            agentDrawer.active = true;
+            agentDrawer.item.open = true;
+        }
+    }
+
+    LazyLoader {
+        id: agentDrawer
+
+        AgentDrawer { screen: root.agentsScreen }
+    }
+
+    // qmllint disable unresolved-type
+    CustomShortcut {
+        // qmllint enable unresolved-type
+        name: "agents"
+        description: "Toggle Agents"
+        onPressed: root.toggleAgents()
     }
 
     // qmllint disable unresolved-type

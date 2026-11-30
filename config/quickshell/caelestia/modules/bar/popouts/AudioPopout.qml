@@ -77,6 +77,7 @@ Item {
 
         StyledText {
             Layout.topMargin: Tokens.spacing.medium
+            Layout.alignment: Qt.AlignHCenter
             text: Audio.muted ? Tr.tr("Volume (muted)") : Tr.tr("Volume (%1%)").arg(Math.round(Audio.volume * 100))
             font: Tokens.font.body.builders.medium.weight(Font.Medium).build()
         }
@@ -93,12 +94,32 @@ Item {
             }
 
             StyledSlider {
+                id: volumeSlider
+
                 anchors.left: parent.left
                 anchors.right: parent.right
-                implicitHeight: parent.implicitHeight
+                anchors.leftMargin: Tokens.padding.small
+                anchors.rightMargin: Tokens.padding.small
+                anchors.verticalCenter: parent.verticalCenter
 
+                to: GlobalConfig.services.maxVolume
                 value: Audio.volume
-                onInteraction: value => Audio.setVolume(value)
+                onInteraction: position => Audio.setVolume(volumeSlider.from + position * (volumeSlider.to - volumeSlider.from))
+
+                Rectangle {
+                    readonly property real threshold: volumeSlider.to > 1 ? (1 - volumeSlider.from) / (volumeSlider.to - volumeSlider.from) : 1
+                    visible: threshold < 1
+                    x: parent.width * threshold
+                    width: parent.width - x
+                    height: parent.height
+                    color: Qt.alpha(Colours.palette.m3error, 0.22)
+
+                    Rectangle {
+                        width: 2
+                        height: parent.height
+                        color: Colours.palette.m3error
+                    }
+                }
             }
         }
 

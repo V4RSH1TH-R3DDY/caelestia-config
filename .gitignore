@@ -1,0 +1,4 @@
+# Machine-specific display settings and local display tool exports
+/config/hypr/monitors.local.lua
+/config/hypr/monitors.lua
+/config/hypr/monitors.conf
