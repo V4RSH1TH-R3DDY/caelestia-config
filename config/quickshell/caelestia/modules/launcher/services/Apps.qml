@@ -2,13 +2,19 @@ pragma Singleton
 
 import Quickshell
 import Caelestia.Config
+import Caelestia
 import Caelestia.Models
 import qs.utils
+import qs.services as Services
 
 Searcher {
     id: root
 
     function launch(entry: DesktopEntry): void {
+        if (Services.Hypr.chatgptOnly && entry.id !== "chatgpt") {
+            Toaster.toast("ChatGPT only", "Turn off ChatGPT only in Quick Toggles to open other apps", "chat");
+            return;
+        }
         appDb.incrementFrequency(entry.id);
 
         if (entry.runInTerminal)

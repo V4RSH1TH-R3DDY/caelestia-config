@@ -1,20 +1,22 @@
+import qs.services
 import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
+import Caelestia.State
 import qs.components
 import qs.components.controls
-import qs.services
 
 StyledRect {
     id: root
 
-    readonly property real nonAnimHeight: layout.implicitHeight + (IdleInhibitor.active ? activeChip.implicitHeight + activeChip.anchors.topMargin : 0) + Tokens.padding.extraLargeIncreased
+    readonly property real nonAnimHeight: layout.implicitHeight + (RuntimeState.inhibitIdle ? activeChip.implicitHeight + activeChip.anchors.topMargin : 0) + Tokens.padding.extraLargeIncreased
 
     implicitHeight: nonAnimHeight
 
     radius: Tokens.rounding.large
-    color: Colours.tPalette.m3surfaceContainer
+    color: Colours.tPalette.surfaceContainer
     clip: true
 
     RowLayout {
@@ -31,14 +33,14 @@ StyledRect {
             implicitHeight: icon.implicitHeight + Tokens.padding.large
 
             radius: Tokens.rounding.full
-            color: IdleInhibitor.active ? Colours.palette.m3secondary : Colours.palette.m3secondaryContainer
+            color: RuntimeState.inhibitIdle ? Colours.palette.secondary : Colours.palette.secondaryContainer
 
             MaterialIcon {
                 id: icon
 
                 anchors.centerIn: parent
                 text: "coffee"
-                color: IdleInhibitor.active ? Colours.palette.m3onSecondary : Colours.palette.m3onSecondaryContainer
+                color: RuntimeState.inhibitIdle ? Colours.palette.onSecondary : Colours.palette.onSecondaryContainer
                 fontStyle: Tokens.font.icon.large
             }
         }
@@ -56,21 +58,17 @@ StyledRect {
 
             StyledText {
                 Layout.fillWidth: true
-                text: {
-                    if (BatterySaver.enabled)
-                        return Tr.tr("Paused by Battery Saver");
-                    return IdleInhibitor.active ? Tr.trCtx("Preventing sleep mode", "idle inhibitor") : Tr.trCtx("Normal power management", "idle inhibitor");
-                }
-                color: Colours.palette.m3onSurfaceVariant
+                text: BatterySaver.enabled ? Tr.tr("Battery Saver active") : RuntimeState.inhibitIdle ? Tr.trCtx("Preventing sleep mode", "idle inhibitor") : Tr.trCtx("Normal power management", "idle inhibitor")
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.body.small
                 elide: Text.ElideRight
             }
         }
 
         StyledSwitch {
-            checked: IdleInhibitor.active
-            disabled: BatterySaver.enabled
-            onToggled: IdleInhibitor.enabled = checked
+            enabled: !BatterySaver.enabled
+            checked: RuntimeState.inhibitIdle && !BatterySaver.enabled
+            onToggled: RuntimeState.inhibitIdle = checked
         }
     }
 
@@ -81,11 +79,11 @@ StyledRect {
         anchors.bottom: parent.bottom
         anchors.left: parent.left
         anchors.topMargin: Tokens.spacing.large
-        anchors.bottomMargin: IdleInhibitor.active ? Tokens.padding.large : -implicitHeight
+        anchors.bottomMargin: RuntimeState.inhibitIdle ? Tokens.padding.large : -implicitHeight
         anchors.leftMargin: Tokens.padding.large
 
-        opacity: IdleInhibitor.active ? 1 : 0
-        scale: IdleInhibitor.active ? 1 : 0.5
+        opacity: RuntimeState.inhibitIdle ? 1 : 0
+        scale: RuntimeState.inhibitIdle ? 1 : 0.5
 
         Component.onCompleted: active = Qt.binding(() => opacity > 0)
 
@@ -94,15 +92,15 @@ StyledRect {
             implicitHeight: activeText.implicitHeight + Tokens.padding.small
 
             radius: Tokens.rounding.full
-            color: Colours.palette.m3primary
+            color: Colours.palette.primary
 
             StyledText {
                 id: activeText
 
                 anchors.centerIn: parent
                 // TRANSLATORS: %1 = a clock time, e.g. 14:30
-                text: Tr.tr("Active since %1").arg(Qt.formatTime(IdleInhibitor.enabledSince, Units.twelveHourClock ? "hh:mm a" : "hh:mm"))
-                color: Colours.palette.m3onPrimary
+                text: Tr.tr("Active since %1").arg(Tr.formatDateTime(new Date(RuntimeState.inhibitingIdleSince), Units.twelveHourClock ? "hh:mm a" : "hh:mm"))
+                color: Colours.palette.onPrimary
                 font: Tokens.font.body.builders.small.size(Math.round(Tokens.font.body.small.pointSize * 0.9)).build()
             }
         }

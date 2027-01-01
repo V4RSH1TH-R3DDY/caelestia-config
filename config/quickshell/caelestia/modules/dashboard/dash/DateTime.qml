@@ -4,13 +4,15 @@ import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.services
 
 Item {
     id: root
 
-    readonly property var clockFont: Colours.dotMatrix ? Tokens.font.clock.family("Doto") : Tokens.font.clock
+    readonly property bool dotMatrix: Colours.scheme === "mocha-neutral"
+    readonly property var clockFont: root.dotMatrix ? Tokens.font.clock.family("Doto") : Tokens.font.clock
 
     anchors.top: parent.top
     anchors.bottom: parent.bottom
@@ -26,14 +28,14 @@ Item {
             Layout.bottomMargin: -(font.pointSize * 0.4)
             Layout.alignment: Qt.AlignHCenter
             text: Time.hourStr
-            color: Colours.palette.m3secondary
-            font: root.clockFont.size(28).weight(Colours.dotMatrix ? Font.Bold : Font.DemiBold).build()
+            color: Colours.palette.secondary
+            font: root.clockFont.size(28).weight(root.dotMatrix ? Font.Bold : Font.DemiBold).build()
         }
 
         StyledText {
             Layout.alignment: Qt.AlignHCenter
             text: "•••"
-            color: Colours.palette.m3primary
+            color: Colours.palette.primary
             font: Tokens.font.clock.size(28 * 0.9).build()
         }
 
@@ -41,8 +43,8 @@ Item {
             Layout.topMargin: -(font.pointSize * 0.4)
             Layout.alignment: Qt.AlignHCenter
             text: Time.minuteStr
-            color: Colours.palette.m3secondary
-            font: root.clockFont.size(28).weight(Colours.dotMatrix ? Font.Bold : Font.DemiBold).build()
+            color: Colours.palette.secondary
+            font: root.clockFont.size(28).weight(root.dotMatrix ? Font.Bold : Font.DemiBold).build()
         }
 
         Loader {
@@ -54,7 +56,7 @@ Item {
 
             sourceComponent: StyledText {
                 text: "•••"
-                color: Colours.palette.m3primary
+                color: Colours.palette.primary
                 font: Tokens.font.clock.size(28 * 0.9).build()
             }
         }
@@ -67,8 +69,8 @@ Item {
 
             sourceComponent: StyledText {
                 text: Time.format("ss")
-                color: Colours.palette.m3secondary
-                font: root.clockFont.size(28).weight(Colours.dotMatrix ? Font.Bold : Font.DemiBold).build()
+                color: Colours.palette.secondary
+                font: root.clockFont.size(28).weight(root.dotMatrix ? Font.Bold : Font.DemiBold).build()
             }
         }
 
@@ -81,7 +83,7 @@ Item {
 
             sourceComponent: StyledText {
                 text: Time.amPmStr
-                color: Colours.palette.m3primary
+                color: Colours.palette.primary
                 font: Tokens.font.clock.size(18).weight(Font.DemiBold).build()
             }
         }

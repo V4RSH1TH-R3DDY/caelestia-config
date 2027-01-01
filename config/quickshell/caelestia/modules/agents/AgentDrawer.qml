@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 
+import Caelestia.Scheme
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
@@ -53,7 +54,7 @@ StyledWindow {
             StyledRect {
                 anchors.fill: parent
                 z: -1
-                color: Colours.palette.m3surface
+                color: Colours.palette.surface
             }
         }
     }

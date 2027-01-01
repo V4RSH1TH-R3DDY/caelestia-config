@@ -12,7 +12,11 @@ Back up your existing configuration before copying these files. The paths under 
 | `config/kitty`, `config/starship.toml` | `~/.config/kitty`, `~/.config/starship.toml` |
 | `config/bash/bashrc`, `config/bash/bash_profile` | `~/.bashrc`, `~/.bash_profile` |
 
-Install Hyprland, Caelestia Shell and CLI, and a Quickshell build that matches the installed Qt version. This copy of the shell is based on Caelestia Shell v2.5.0. [Caelestia installation guide](https://github.com/caelestia-dots/shell#installation)
+Install Hyprland, Caelestia Shell 2.7.0, its matching library and CLI, and a Quickshell build that matches the installed Qt version. [Caelestia installation guide](https://github.com/caelestia-dots/shell#installation)
+
+When upgrading from 2.5, move `~/.config/quickshell/caelestia` to a backup before copying the new tree. Old QML singletons can import modules removed in 2.7. For Cleaning Mode, install Zenity and run `install -Dm755 bin/hypr-cleaning-mode ~/.local/bin/hypr-cleaning-mode`. This toggle pauses keyboard input for up to 60 seconds; use the mouse to end it early.
+
+Run `hyprctl reload`, `hyprctl configerrors`, then `caelestia shell restart -d`. Verify the shell responds with `qs -c caelestia ipc call drawers list`.
 
 Install IBM Plex Sans and JetBrainsMono Nerd Font from the Arch packages `ttf-ibm-plex` and `ttf-jetbrains-mono-nerd`. Install Cormorant Garamond Semibold for the dashboard calendar heading. [Cormorant source](https://github.com/CatharsisFonts/Cormorant)
 
@@ -20,7 +24,7 @@ For the terminal, install Kitty, Starship, eza, fzf, Zoxide, Direnv, fd, bat, an
 
 ## Displays
 
-The shared Hyprland config uses each display's preferred mode and automatic placement and scaling. Put machine-specific display rules in `~/.config/hypr/monitors.local.lua`. This file loads after the shared settings and is ignored by Git. Run `hyprctl monitors all` to find the output names on the machine you are setting up. [Hyprland monitor options](https://wiki.hypr.land/configuring/core/monitors/)
+The shared Hyprland config uses each display's preferred mode and automatic placement and scaling. Put machine-specific display rules in `~/.config/hypr/monitors.local.lua`. **Nexus → Displays** saves overrides in `monitors.gui.json`, applied last. Both files are ignored by Git. Run `hyprctl monitors all` to find the output names on the machine you are setting up. [Hyprland monitor options](https://wiki.hypr.land/configuring/core/monitors/)
 
 For example, this places a 144 Hz laptop screen to the left of a 75 Hz HDMI screen.
 
@@ -57,6 +61,7 @@ After upgrading Hyprland, log into the upgraded session and rebuild the plugin w
 | Super + N | Caelestia sidebar |
 | Super + K | Caelestia panels |
 | Super + L | Lock the session |
+| Super + Shift + L | Suspend |
 | Super + M | Toggle the Spotify workspace |
 | Super + S | Toggle the special workspace |
 | Three-finger swipe up | Open Hyprexpo |
@@ -91,7 +96,7 @@ Select the timer in **Utilities → Quick toggles** for a 25-minute focus sessio
 
 ## Battery Saver
 
-Open **Utilities → Quick toggles** and select the battery icon to pause Keep Awake and the wallpaper visualizer. Turn Battery Saver off to resume their previous behavior. Each fresh Caelestia launch starts with Battery Saver off and Keep Awake on.
+Open **Utilities → Quick toggles** and select the battery icon to pause Keep Awake and the wallpaper visualizer. Turn Battery Saver off to resume their previous behavior. Keep Awake and Reading Mode default to off. Reading Mode pauses automatic locking and screen blanking. Battery Conservation uses the Lenovo and UPower interfaces on supported laptops.
 
 ## Volume and lock screen
 
@@ -103,21 +108,22 @@ The Nothing-inspired preset uses near-black surfaces, white text, a red accent, 
 
 ```bash
 # Near-black and red with a dot-matrix clock
-caelestia scheme set -n catppuccin -f mocha -m dark -v neutral
+caelestia scheme set -n mocha-neutral
 
 # Cyan with the monospace clock
-caelestia scheme set -n catppuccin -f mocha -m dark -v tonalspot
+caelestia scheme set -n mocha-cyan
 
 # Dark Green
-caelestia scheme set -n darkgreen -f hard -m dark -v tonalspot
+caelestia scheme set -n darkgreen
+caelestia scheme set -f hard
 ```
 
 Kitty reads the active Caelestia scheme when it starts. The theme hook in `config/caelestia/cli.json` also updates open Kitty windows whenever you apply a scheme.
 
 ## Update the shell
 
-Review your QML changes before applying an upstream Caelestia update. Git can produce the patch against the original snapshot in this repository.
+Before updating, compare this copy with the installed 2.7.0 shell to identify local changes. Run from the repository root. Exit code 1 means differences were found.
 
 ```bash
-git diff 6f41685 -- config/quickshell/caelestia
+git diff --no-index /etc/xdg/quickshell/caelestia config/quickshell/caelestia
 ```

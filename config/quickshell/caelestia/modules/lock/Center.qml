@@ -1,3 +1,4 @@
+import Caelestia.Scheme
 import "center"
 import QtQuick
 import QtQuick.Layouts
@@ -28,8 +29,8 @@ ColumnLayout {
         spacing: Tokens.spacing.medium
         dotPitch: Math.max(1, Math.floor(root.centerWidth / 35))
         datePointSize: Math.max(11, 20 * root.centerScale)
-        dotColour: Colours.palette.m3onSurface
-        accentColour: Colours.palette.m3primary
+        dotColour: Colours.palette.onSurface
+        accentColour: Colours.palette.primary
     }
 
     PasswordInput {

@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 
+import Caelestia.Scheme
 import QtQuick
 import Quickshell.Services.UPower
 import Caelestia.Config
@@ -19,7 +20,7 @@ Column {
         visible: root.hasBattery
         text: Tr.tr("Battery · %1%").arg(root.percentage)
         font: Tokens.font.label.builders.large.family("IBM Plex Sans").build()
-        color: Colours.palette.m3onSurface
+        color: Colours.palette.onSurface
     }
 
     Row {
@@ -35,7 +36,7 @@ Column {
                 width: 5
                 height: 5
                 radius: width / 2
-                color: index < Math.ceil(root.percentage / 5) ? Colours.palette.m3primary : Colours.palette.m3outlineVariant
+                color: index < Math.ceil(root.percentage / 5) ? Colours.palette.primary : Colours.palette.outlineVariant
             }
         }
     }

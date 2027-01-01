@@ -1,5 +1,7 @@
 pragma ComponentBehavior: Bound
 
+import Caelestia.State
+import Caelestia.Scheme
 import QtQuick
 import QtQuick.Effects
 import Caelestia.Config
@@ -16,11 +18,11 @@ Item {
     property real clockScale: Config.background.desktopClock.scale
     readonly property int dotPitch: Math.max(4, Math.round(Tokens.font.headline.medium.pointSize * clockScale * 0.65))
     readonly property bool bgEnabled: Config.background.desktopClock.background.enabled
-    readonly property bool blurEnabled: bgEnabled && Config.background.desktopClock.background.blur && !GameMode.enabled
+    readonly property bool blurEnabled: bgEnabled && Config.background.desktopClock.background.blur && !RuntimeState.gameMode
     readonly property bool invertColors: Config.background.desktopClock.invertColors
-    readonly property bool useLightSet: Colours.light ? !invertColors : invertColors
-    readonly property color safePrimary: useLightSet ? Colours.palette.m3primaryContainer : Colours.palette.m3primary
-    readonly property color dotColour: invertColors ? Colours.palette.m3surface : Colours.palette.m3onSurface
+    readonly property bool useLightSet: Colours.mode === ColoursImpl.Light ? !invertColors : invertColors
+    readonly property color safePrimary: useLightSet ? Colours.palette.primaryContainer : Colours.palette.primary
+    readonly property color dotColour: invertColors ? Colours.palette.surface : Colours.palette.onSurface
 
     implicitWidth: layout.implicitWidth + (Tokens.padding.large * 4 * root.clockScale)
     implicitHeight: layout.implicitHeight + (Tokens.padding.extraLargeIncreased * root.clockScale)
@@ -33,7 +35,7 @@ Item {
         layer.enabled: Config.background.desktopClock.shadow.enabled
         layer.effect: MultiEffect {
             shadowEnabled: true
-            shadowColor: Colours.palette.m3shadow
+            shadowColor: Colours.palette.shadow
             shadowOpacity: Config.background.desktopClock.shadow.opacity
             shadowBlur: Config.background.desktopClock.shadow.blur
         }
@@ -64,7 +66,7 @@ Item {
             anchors.fill: parent
             radius: Tokens.rounding.extraLarge * root.clockScale
             opacity: Config.background.desktopClock.background.opacity
-            color: Colours.palette.m3surface
+            color: Colours.palette.surface
 
             layer.enabled: root.blurEnabled
         }

@@ -73,10 +73,23 @@ require("hypr-user")
 -- HyprMod managed settings
 require("hyprland-gui")
 
--- This machine's display layout takes precedence over generic and GUI settings.
+-- Load this machine's hand-written display layout before the Utilities overrides.
 local monitorOverrides = hypr .. "/monitors.local.lua"
 local monitorFile = io.open(monitorOverrides)
 if monitorFile then
     monitorFile:close()
     dofile(monitorOverrides)
+end
+
+-- Per-display rules saved from Utilities.
+local guiMonitors = io.open(hypr .. "/monitors.gui.json")
+if guiMonitors then
+    local payload = guiMonitors:read("*a")
+    guiMonitors:close()
+    local ok, rules = pcall(require("utils.json").decode, payload)
+    if ok and type(rules) == "table" then
+        for _, rule in ipairs(rules) do
+            hl.monitor(rule)
+        end
+    end
 end

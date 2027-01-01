@@ -4,8 +4,8 @@ import QtQuick
 import Quickshell
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
-import qs.services
 import qs.modules.nexus
 
 Singleton {
@@ -13,6 +13,11 @@ Singleton {
 
     function create(parent: Item, props: var): void {
         nexusComp.createObject(parent ?? dummy, props);
+    }
+
+    function openDisplays(): void {
+        const index = PageRegistry.pages.findIndex(page => page.icon === "monitor");
+        create(null, {initialPage: index});
     }
 
     QtObject {
@@ -25,7 +30,8 @@ Singleton {
         FloatingWindow {
             id: win
 
-            color: Colours.tPalette.m3surface
+            property int initialPage
+            color: Colours.tPalette.surface
             surfaceFormat.opaque: false
 
             onVisibleChanged: {
@@ -50,6 +56,7 @@ Singleton {
                 anchors.fill: parent
                 nState.screen: win.screen
                 nState.isWindow: true
+                nState.currentPageIdx: win.initialPage
                 onClose: win.destroy()
             }
 

@@ -3,10 +3,11 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
+import Caelestia
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
 import qs.components.effects
-import qs.services
 import qs.modules.drawers
 
 MouseArea {
@@ -65,7 +66,7 @@ MouseArea {
         id: menu
 
         x: {
-            watcher.transform; // mapToItem is not reactive so this forces updates
+            CUtils.dependency(watcher.transform); // mapToItem is not reactive so this forces updates
             const item = root.attachTo;
             let off = root.attachSideX === Menu.Left ? 0 : item.width;
             if (root.thisSideX === Menu.Right)
@@ -73,7 +74,7 @@ MouseArea {
             return item.mapToItem(root.parent, off, 0).x + root.marginX;
         }
         y: {
-            watcher.transform; // mapToItem is not reactive so this forces updates
+            CUtils.dependency(watcher.transform); // mapToItem is not reactive so this forces updates
             const item = root.attachTo;
             let off = root.attachSideY === Menu.Top ? 0 : item.height;
             if (root.thisSideY === Menu.Bottom)
@@ -105,7 +106,7 @@ MouseArea {
         StyledRect {
             anchors.fill: parent
             radius: parent.radius
-            color: Colours.palette.m3surfaceContainerLow
+            color: Colours.palette.surfaceContainerLow
 
             ColumnLayout {
                 id: column
@@ -136,7 +137,7 @@ MouseArea {
                         bottomLeftRadius: index === repeater?.count - 1 ? Tokens.rounding.medium : radius
                         bottomRightRadius: index === repeater?.count - 1 ? Tokens.rounding.medium : radius
 
-                        color: Qt.alpha(Colours.palette.m3tertiaryContainer, active ? 1 : 0)
+                        color: Qt.alpha(Colours.palette.tertiaryContainer, active ? 1 : 0)
 
                         Behavior on radius {
                             Anim {}
@@ -148,7 +149,7 @@ MouseArea {
                             bottomLeftRadius: parent.bottomLeftRadius
                             bottomRightRadius: parent.bottomRightRadius
 
-                            color: item.active ? Colours.palette.m3onTertiaryContainer : Colours.palette.m3onSurface
+                            color: item.active ? Colours.palette.onTertiaryContainer : Colours.palette.onSurface
                             disabled: !root.expanded
                             onClicked: {
                                 root.itemSelected(item.modelData);
@@ -168,14 +169,14 @@ MouseArea {
                             MaterialIcon {
                                 Layout.alignment: Qt.AlignVCenter
                                 text: item.modelData?.icon ?? ""
-                                color: item.active ? Colours.palette.m3onTertiaryContainer : Colours.palette.m3onSurfaceVariant
+                                color: item.active ? Colours.palette.onTertiaryContainer : Colours.palette.onSurfaceVariant
                             }
 
                             StyledText {
                                 Layout.alignment: Qt.AlignVCenter
                                 Layout.fillWidth: true
                                 text: item.modelData?.text ?? ""
-                                color: item.active ? Colours.palette.m3onTertiaryContainer : Colours.palette.m3onSurface
+                                color: item.active ? Colours.palette.onTertiaryContainer : Colours.palette.onSurface
                             }
 
                             Loader {
@@ -186,7 +187,7 @@ MouseArea {
 
                                 sourceComponent: MaterialIcon {
                                     text: item.modelData.trailingIcon
-                                    color: item.active ? Colours.palette.m3onTertiaryContainer : Colours.palette.m3onSurfaceVariant
+                                    color: item.active ? Colours.palette.onTertiaryContainer : Colours.palette.onSurfaceVariant
                                 }
                             }
                         }

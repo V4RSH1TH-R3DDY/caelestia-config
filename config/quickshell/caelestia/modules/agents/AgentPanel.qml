@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 
+import Caelestia.Scheme
 import QtQuick
 import QtQuick.Controls as Controls
 import QtQuick.Dialogs
@@ -147,7 +148,7 @@ FocusScope {
         Rectangle {
             Layout.fillWidth: true
             Layout.preferredHeight: 1
-            color: Colours.palette.m3outlineVariant
+            color: Colours.palette.outlineVariant
         }
 
         Flickable {
@@ -268,14 +269,14 @@ FocusScope {
                     placeholderText: Tr.tr("Optional")
                     Accessible.name: Tr.tr("Initial prompt")
                     font: Tokens.font.body.medium
-                    color: Colours.palette.m3onSurface
-                    placeholderTextColor: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurface
+                    placeholderTextColor: Colours.palette.onSurfaceVariant
                     wrapMode: TextEdit.Wrap
                     padding: Tokens.padding.medium
                     background: StyledRect {
-                        color: Colours.tPalette.m3surfaceContainer
+                        color: Colours.tPalette.surfaceContainer
                         border.width: prompt.activeFocus ? 1 : 0
-                        border.color: Colours.palette.m3primary
+                        border.color: Colours.palette.primary
                     }
                 }
 
@@ -289,7 +290,7 @@ FocusScope {
 
                         Layout.fillWidth: true
                         implicitHeight: runnerLayout.implicitHeight + Tokens.padding.medium * 2
-                        color: Colours.tPalette.m3surfaceContainer
+                        color: Colours.tPalette.surfaceContainer
 
                         RowLayout {
                             id: runnerLayout
@@ -308,7 +309,7 @@ FocusScope {
                             StyledText {
                                 visible: !runnerRow.modelData.available || (!!prompt.text && !runnerRow.modelData.acceptsPrompt)
                                 text: runnerRow.modelData.available ? Tr.tr("Clear the prompt to launch") : Tr.tr("Not installed")
-                                color: Colours.palette.m3onSurfaceVariant
+                                color: Colours.palette.onSurfaceVariant
                             }
 
                             IconTextButton {
@@ -337,7 +338,7 @@ FocusScope {
                         Layout.fillWidth: true
                         visible: !!text
                         text: root.statusMessage
-                        color: root.statusError ? Colours.palette.m3error : Colours.palette.m3onSurfaceVariant
+                        color: root.statusError ? Colours.palette.error : Colours.palette.onSurfaceVariant
                         wrapMode: Text.Wrap
                     }
 

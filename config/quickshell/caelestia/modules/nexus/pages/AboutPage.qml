@@ -1,19 +1,18 @@
 import QtQuick
 import QtQuick.Layouts
-import Quickshell.Io
 import Caelestia
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
-import qs.services
 import qs.utils
+import qs.services
 import qs.modules.nexus.common
 
 PageBase {
     id: root
 
-    property string quickshellVersion
-    property string cliVersion
+    readonly property int pluginCount: Plugins.enabledCount
 
     title: Tr.tr("About")
 
@@ -22,28 +21,6 @@ PageBase {
         anchors.top: parent.top
         width: root.cappedWidth
         spacing: Tokens.spacing.extraSmall / 2
-
-        // e.g. "Quickshell 0.3.0 (revision ...)"
-        Process {
-            running: true
-            command: ["quickshell", "--version"]
-            stdout: StdioCollector {
-                onStreamFinished: root.quickshellVersion = text.trim().split(" ")[1] ?? ""
-            }
-        }
-
-        // Parsed from the caelestia CLI's package listing; the sh wrapper avoids a
-        // warning when the (optional) CLI isn't installed
-        Process {
-            running: true
-            command: ["sh", "-c", "caelestia --version 2>/dev/null"]
-            stdout: StdioCollector {
-                onStreamFinished: {
-                    const m = text.match(/caelestia-cli\S*\s+(\d+(?:\.\d+)*)/);
-                    root.cliVersion = m ? m[1] : "";
-                }
-            }
-        }
 
         // Hero
         ConnectedRect {
@@ -75,7 +52,7 @@ PageBase {
                 StyledText {
                     Layout.alignment: Qt.AlignHCenter
                     text: CUtils.version ? `v${CUtils.version}` : "…"
-                    color: Colours.palette.m3onSurfaceVariant
+                    color: Colours.palette.onSurfaceVariant
                     font: Tokens.font.body.medium
                 }
             }
@@ -127,12 +104,17 @@ PageBase {
 
         InfoRow {
             label: Tr.trCtx("CLI", "the caelestia command line tool")
-            value: root.cliVersion || "…"
+            value: CUtils.cliVersion || "…"
+        }
+
+        InfoRow {
+            label: Tr.trCtx("Lib", "the caelestia library shared by the shell and CLI")
+            value: CUtils.libVersion || "…"
         }
 
         InfoRow {
             label: "Quickshell"
-            value: root.quickshellVersion || "…"
+            value: CUtils.quickshellVersion || "…"
         }
 
         InfoRow {
@@ -149,8 +131,8 @@ PageBase {
         InfoRow {
             first: true
             last: true
-            label: Tr.tr("Enabled widget plugins")
-            value: Plugins.enabledCount.toString()
+            label: Tr.tr("Loaded plugins")
+            value: root.pluginCount.toString()
         }
     }
 }

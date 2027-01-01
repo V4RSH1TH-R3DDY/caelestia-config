@@ -2,22 +2,23 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import M3Shapes
+import Caelestia
 import Caelestia.Config
+import Caelestia.Multimedia
+import Caelestia.Scheme
 import qs.components
 import qs.components.effects
-import qs.components.images
-import qs.services
 import qs.utils
 
 Item {
     id: root
 
     required property int centerWidth
-    readonly property color bgColour: Colours.tPalette.m3surfaceContainerHighest
+    readonly property color bgColour: Colours.tPalette.surfaceContainerHighest
 
     implicitWidth: Math.round(centerWidth * 0.7)
     implicitHeight: {
-        shape.height; // Force update when shape height changes
+        CUtils.dependency(shape.height); // Force update when shape height changes
         return shape.pathBounds().height;
     }
 
@@ -37,16 +38,17 @@ Item {
         anchors.centerIn: parent
 
         text: "person"
-        color: Colours.palette.m3onSurfaceVariant
+        color: Colours.palette.onSurfaceVariant
         fontStyle: Tokens.font.icon.size(root.centerWidth / 4).build()
-        visible: pfp.status !== Image.Ready
+        visible: !pfp.ready
     }
 
-    CachingImage {
+    Visual {
         id: pfp
 
         anchors.fill: shape
-        path: `${Paths.home}/.face`
+        source: `${Paths.home}/.face`
+        playing: true
 
         layer.enabled: true
         layer.effect: Mask {

@@ -6,6 +6,7 @@ import QtQuick.Layouts
 import Quickshell.Services.Pipewire
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import qs.components
 import qs.components.controls
 import qs.services
@@ -112,12 +113,12 @@ Item {
                     x: parent.width * threshold
                     width: parent.width - x
                     height: parent.height
-                    color: Qt.alpha(Colours.palette.m3error, 0.22)
+                    color: Qt.alpha(Colours.palette.error, 0.22)
 
                     Rectangle {
                         width: 2
                         height: parent.height
-                        color: Colours.palette.m3error
+                        color: Colours.palette.error
                     }
                 }
             }
@@ -126,8 +127,8 @@ Item {
         IconTextButton {
             Layout.fillWidth: true
             Layout.topMargin: Tokens.spacing.medium
-            inactiveColour: Colours.palette.m3primaryContainer
-            inactiveOnColour: Colours.palette.m3onPrimaryContainer
+            inactiveColour: Colours.palette.primaryContainer
+            inactiveOnColour: Colours.palette.onPrimaryContainer
             verticalPadding: Tokens.padding.extraSmall
             text: Tr.tr("Open settings")
             icon: "settings"

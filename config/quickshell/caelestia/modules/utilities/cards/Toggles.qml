@@ -1,11 +1,15 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQuick.Controls as Controls
 import QtQuick.Layouts
+import Quickshell
 import Quickshell.Bluetooth
 import Caelestia.Components
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
+import Caelestia.State
 import qs.components
 import qs.components.controls
 import qs.services
@@ -22,16 +26,13 @@ StyledRect {
         const seenIds = new Set();
 
         return Config.utilities.quickToggles.values.filter(item => {
-            if (!item.enabled)
+            if (!item.enabled || seenIds.has(item.id))
                 return false;
 
-            if (seenIds.has(item.id)) {
-                return false;
-            }
+            // TODO: hide wallpaper playing toggle if wallpaper is live
 
-            if (item.id === "vpn") {
+            if (item.id === "vpn")
                 return GlobalConfig.utilities.vpn.selectedProvider.length > 0;
-            }
 
             seenIds.add(item.id);
             return true;
@@ -43,7 +44,7 @@ StyledRect {
     implicitHeight: layout.implicitHeight + Tokens.padding.extraLargeIncreased
 
     radius: Tokens.rounding.large
-    color: Colours.tPalette.m3surfaceContainer
+    color: Colours.tPalette.surfaceContainer
 
     ColumnLayout {
         id: layout
@@ -69,8 +70,13 @@ StyledRect {
 
     component QuickToggleRow: ButtonRow {
         property alias model: repeater.model
+        readonly property real sideMargin: root.needExtraRow
+            ? (root.splitIndex - repeater.count) * (layout.width + spacing) / (2 * root.splitIndex)
+            : 0
 
         Layout.fillWidth: true
+        Layout.leftMargin: sideMargin
+        Layout.rightMargin: sideMargin
         spacing: Tokens.spacing.small
 
         Repeater {
@@ -83,6 +89,7 @@ StyledRect {
                     roleValue: "wifi"
                     delegate: Toggle {
                         icon: "wifi"
+                        Accessible.name: checked ? Tr.tr("Turn off Wi-Fi") : Tr.tr("Turn on Wi-Fi")
                         checked: Nmcli.wifiEnabled
                         onClicked: Nmcli.toggleWifi()
                     }
@@ -91,9 +98,10 @@ StyledRect {
                     roleValue: "bluetooth"
                     delegate: Toggle {
                         icon: "bluetooth"
+                        Accessible.name: checked ? Tr.tr("Turn off Bluetooth") : Tr.tr("Turn on Bluetooth")
                         checked: Bluetooth.defaultAdapter?.enabled ?? false // qmllint disable unresolved-type
                         onClicked: {
-                            const adapter = Bluetooth.defaultAdapter; // qmllint disable unresolved-type
+                            const adapter = Bluetooth.defaultAdapter;
                             if (adapter)
                                 adapter.enabled = !adapter.enabled;
                         }
@@ -103,6 +111,7 @@ StyledRect {
                     roleValue: "mic"
                     delegate: Toggle {
                         icon: "mic"
+                        Accessible.name: checked ? Tr.tr("Mute microphone") : Tr.tr("Unmute microphone")
                         checked: !Audio.sourceMuted
                         onClicked: {
                             const audio = Audio.source?.audio;
@@ -115,7 +124,8 @@ StyledRect {
                     roleValue: "settings"
                     delegate: Toggle {
                         icon: "settings"
-                        inactiveOnColour: Colours.palette.m3onSurfaceVariant
+                        Accessible.name: Tr.tr("Open Caelestia settings")
+                        inactiveOnColour: Colours.palette.onSurfaceVariant
                         isToggle: false
                         onClicked: {
                             root.screenState.utilities = false;
@@ -127,44 +137,118 @@ StyledRect {
                     roleValue: "gameMode"
                     delegate: Toggle {
                         icon: "gamepad"
-                        checked: GameMode.enabled
-                        onClicked: GameMode.enabled = !GameMode.enabled
+                        Accessible.name: checked ? Tr.tr("Turn off Game Mode and restore desktop effects") : Tr.tr("Turn on Game Mode to reduce desktop effects")
+                        checked: RuntimeState.gameMode
+                        onClicked: RuntimeState.gameMode = !RuntimeState.gameMode
+                    }
+                }
+                DelegateChoice {
+                    roleValue: "readingMode"
+                    delegate: Toggle {
+                        icon: "menu_book"
+                        Accessible.name: checked ? Tr.tr("Reading Mode: on • Click to resume idle timers") : Tr.tr("Reading Mode: keep the screen on and unlocked")
+                        checked: BatterySaver.readingMode
+                        onClicked: BatterySaver.readingMode = !BatterySaver.readingMode
                     }
                 }
                 DelegateChoice {
                     roleValue: "focusMode"
                     delegate: Toggle {
                         icon: "timer"
-                        Accessible.name: Tr.tr("Focus Mode (25 minutes)")
+                        Accessible.name: checked ? Tr.tr("Stop Focus Mode") : Tr.tr("Start Focus Mode for 25 minutes")
                         checked: FocusMode.active
                         onClicked: FocusMode.toggle()
                     }
                 }
                 DelegateChoice {
+                    roleValue: "chatgptOnly"
+                    delegate: Toggle {
+                        icon: "chat"
+                        Accessible.name: checked ? Tr.tr("Turn off ChatGPT only") : Tr.tr("ChatGPT only: block other new app windows")
+                        checked: Hypr.chatgptOnly
+                        onClicked: Hypr.chatgptOnly = !Hypr.chatgptOnly
+                    }
+                }
+                DelegateChoice {
+                    roleValue: "cleaningMode"
+                    delegate: Toggle {
+                        icon: "cleaning_services"
+                        Accessible.name: Tr.tr("Cleaning Mode: disable keyboard input for 60 seconds")
+                        inactiveOnColour: Colours.palette.onSurfaceVariant
+                        isToggle: false
+                        onClicked: {
+                            root.screenState.utilities = false;
+                            Quickshell.execDetached([Quickshell.env("HOME") + "/.local/bin/hypr-cleaning-mode"]);
+                        }
+                    }
+                }
+                DelegateChoice {
+                    roleValue: "displays"
+                    delegate: Toggle {
+                        icon: "monitor"
+                        Accessible.name: Tr.tr("Open display settings")
+                        inactiveOnColour: Colours.palette.onSurfaceVariant
+                        isToggle: false
+                        onClicked: {
+                            root.screenState.utilities = false;
+                            WindowFactory.openDisplays();
+                        }
+                    }
+                }
+
+                DelegateChoice {
                     roleValue: "batterySaver"
                     delegate: Toggle {
                         icon: "battery_saver"
-                        Accessible.name: Tr.tr("Battery Saver")
+                        Accessible.name: checked ? Tr.tr("Turn off Battery Saver") : Tr.tr("Battery Saver: pause Keep Awake and the wallpaper visualiser")
                         checked: BatterySaver.enabled
                         onClicked: BatterySaver.enabled = !BatterySaver.enabled
+                    }
+                }
+                DelegateChoice {
+                    roleValue: "batteryConservation"
+                    delegate: Toggle {
+                        id: conservationToggle
+
+                        icon: "battery_charging_full"
+                        Accessible.name: checked ? Tr.tr("Battery Conservation: remove the charge limit") : Tr.tr("Battery Conservation: limit battery charging")
+                        checked: BatteryConservation.enabled
+                        disabled: !BatteryConservation.available || BatteryConservation.busy
+
+                        Component.onCompleted: BatteryConservation.refresh()
+                        onClicked: {
+                            conservationToggle.internalChecked = conservationToggle.checked;
+                            BatteryConservation.toggle();
+                        }
+
+                        Connections {
+                            target: root.screenState
+
+                            function onUtilitiesChanged(): void {
+                                if (root.screenState.utilities)
+                                    BatteryConservation.refresh();
+                            }
+                        }
                     }
                 }
                 DelegateChoice {
                     roleValue: "dnd"
                     delegate: Toggle {
                         icon: "notifications_off"
-                        checked: Notifs.dnd
-                        onClicked: Notifs.dnd = !Notifs.dnd
+                        Accessible.name: checked ? Tr.tr("Turn off Do Not Disturb") : Tr.tr("Do Not Disturb: silence notifications")
+                        checked: PersistentState.doNotDisturb
+                        onClicked: PersistentState.doNotDisturb = !PersistentState.doNotDisturb
                     }
                 }
                 DelegateChoice {
                     roleValue: "vpn"
                     delegate: Toggle {
                         icon: "vpn_key"
+                        Accessible.name: checked ? Tr.tr("Disconnect VPN") : Tr.tr("Connect VPN")
                         checked: VPN.connected && VPN.status.state !== "needs-auth" && VPN.status.state !== "error"
                         enabled: !VPN.connecting && !VPN.disconnecting
                         isToggle: VPN.status.state !== "needs-auth" && VPN.status.state !== "error"
-                        inactiveOnColour: Colours.palette.m3onSurfaceVariant
+                        inactiveOnColour: Colours.palette.onSurfaceVariant
                         onClicked: VPN.toggle()
                     }
                 }
@@ -173,7 +257,10 @@ StyledRect {
     }
 
     component Toggle: IconButton {
-        inactiveColour: Colours.layer(Colours.palette.m3surfaceContainerHighest, 2)
+        Controls.ToolTip.visible: hovered && !pressed
+        Controls.ToolTip.delay: 350
+        Controls.ToolTip.text: Accessible.name
+        inactiveColour: Colours.layer(Colours.palette.surfaceContainerHighest, 2)
         fillWidth: true
         isToggle: true
         isRound: true

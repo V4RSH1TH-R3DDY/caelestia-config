@@ -29,7 +29,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("command -v hyprpm >/dev/null && hyprpm reload")
 
     -- Start shell
-    hl.exec_cmd("caelestia shell -d")
+    hl.exec_cmd("caelestia shell start -d")
 
     -- System health & thrashing monitor daemon
     hl.exec_cmd("hermes")

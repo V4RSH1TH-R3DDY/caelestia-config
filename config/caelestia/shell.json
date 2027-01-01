@@ -152,13 +152,17 @@
         "useFuzzy": {
             "actions": true,
             "apps": true,
-            "schemes": true,
-            "variants": true
+            "schemes": true
         }
     },
+    "osd": {
+        "enableBrightness": true,
+        "enableMicrophone": true,
+        "enabled": true
+    },
     "services": {
-        "maxVolume": 1.5,
-        "gpuType": "Nvidia"
+        "gpuType": "Nvidia",
+        "maxVolume": 1.5
     },
     "sidebar": {
         "dragThreshold": 50
@@ -202,7 +206,27 @@
             },
             {
                 "enabled": true,
+                "id": "batteryConservation"
+            },
+            {
+                "enabled": true,
+                "id": "readingMode"
+            },
+            {
+                "enabled": true,
                 "id": "focusMode"
+            },
+            {
+                "enabled": true,
+                "id": "chatgptOnly"
+            },
+            {
+                "enabled": true,
+                "id": "cleaningMode"
+            },
+            {
+                "enabled": true,
+                "id": "displays"
             }
         ]
     }

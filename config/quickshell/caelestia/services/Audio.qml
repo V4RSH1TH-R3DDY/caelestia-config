@@ -2,7 +2,6 @@ pragma Singleton
 
 import QtQuick
 import Quickshell
-import Quickshell.Io
 import Quickshell.Services.Pipewire
 import Caelestia
 import Caelestia.Config
@@ -185,7 +184,7 @@ Singleton {
         id: beatTracker
     }
 
-    IpcHandler {
+    InternalIpc.Handler {
         function cycleOutput(): void {
             root.cycleNextAudioOutput();
         }

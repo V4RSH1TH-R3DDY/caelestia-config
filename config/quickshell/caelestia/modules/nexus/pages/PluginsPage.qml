@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 
+import Caelestia.Scheme
 import QtQuick
 import QtQuick.Layouts
 import Quickshell.Io
@@ -177,8 +178,7 @@ PageBase {
                 id: picker
 
                 title: Tr.tr("Import QML widget")
-                filterLabel: Tr.tr("QML widgets")
-                filters: ["qml"]
+                nameFilters: ["*.qml"]
                 onAccepted: path => Plugins.importWidget(path)
             }
         }
@@ -188,7 +188,7 @@ PageBase {
             Layout.margins: Tokens.padding.small
             visible: text !== ""
             text: Plugins.message
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             wrapMode: Text.Wrap
         }
     }

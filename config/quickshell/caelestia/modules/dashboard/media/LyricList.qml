@@ -5,6 +5,7 @@ import QtQuick.Effects
 import QtQuick.Layouts
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Scheme
 import Caelestia.Services
 import qs.components
 import qs.components.containers
@@ -25,7 +26,6 @@ Item {
     }
 
     readonly property real fadeAmount: 0.1
-    property bool flag
     property list<string> lyricList: Lyrics.lyrics
 
     layer.enabled: true
@@ -64,7 +64,6 @@ Item {
     }
 
     state: {
-        flag; // For some reason it doesn't update sometimes, so use this to force an update
         if (Lyrics.hasLyrics)
             return "hasLyrics";
         if (Lyrics.loading)
@@ -153,14 +152,6 @@ Item {
         }
     ]
 
-    Connections {
-        function onHasLyricsChanged() {
-            root.flag = !root.flag;
-        }
-
-        target: Lyrics
-    }
-
     Loader {
         id: loadingIndicator
 
@@ -176,7 +167,7 @@ Item {
                 Layout.alignment: Qt.AlignHCenter
                 implicitWidth: shape.implicitSize + Tokens.padding.medium * 2
                 implicitHeight: shape.implicitSize + Tokens.padding.medium * 2
-                color: Colours.palette.m3primaryContainer
+                color: Colours.palette.primaryContainer
                 radius: Tokens.rounding.full
 
                 LoadingIndicator {
@@ -190,7 +181,7 @@ Item {
 
             StyledText {
                 text: Tr.tr("Loading lyrics...")
-                color: Colours.palette.m3onSurfaceVariant
+                color: Colours.palette.onSurfaceVariant
                 font: Tokens.font.title.medium
             }
         }
@@ -217,12 +208,12 @@ Item {
                 Layout.alignment: Qt.AlignHCenter
                 text: "sentiment_sad"
                 fontStyle: Tokens.font.icon.builders.large.scale(2).build()
-                color: Colours.palette.m3outline
+                color: Colours.palette.outline
             }
 
             StyledText {
                 text: Tr.tr("No lyrics found")
-                color: Colours.palette.m3outline
+                color: Colours.palette.outline
                 font: Tokens.font.title.medium
             }
         }
@@ -269,14 +260,14 @@ Item {
             anchors.right: lyrics.contentItem.right
 
             text: modelData || ". . ."
-            color: ListView.isCurrentItem ? Colours.palette.m3primary : mouse.containsMouse ? Colours.palette.m3onSurface : Colours.palette.m3outline
+            color: ListView.isCurrentItem ? Colours.palette.primary : mouse.containsMouse ? Colours.palette.onSurface : Colours.palette.outline
             font: Tokens.font.body.medium
             wrapMode: Text.WrapAtWordBoundaryOrAnywhere
 
             layer.enabled: effectScale > 0
             layer.effect: MultiEffect {
                 shadowEnabled: true
-                shadowColor: Colours.palette.m3primary
+                shadowColor: Colours.palette.primary
                 shadowOpacity: 0.5 * lyric.effectScale
                 shadowBlur: 0.6 * lyric.effectScale
                 blur: 0.4 * lyric.effectScale

@@ -45,11 +45,18 @@ PageBase {
 
         ToggleRow {
             first: true
-            last: true
             text: Tr.trCtx("Enabled", "toggle label")
             subtext: Tr.tr("Show the utilities panel")
             checked: Config.utilities.enabled
             onToggled: GlobalConfig.utilities.enabled = checked
+        }
+
+        ToggleRow {
+            last: true
+            text: Tr.tr("Show on hover")
+            subtext: Tr.tr("Reveal when the cursor reaches the screen edge")
+            checked: Config.utilities.showOnHover
+            onToggled: GlobalConfig.utilities.showOnHover = checked
         }
 
         // Cards
@@ -127,6 +134,14 @@ PageBase {
         }
 
         ToggleRow {
+            text: Tr.tr("Reading Mode")
+            subtext: Tr.tr("Show the toggle that pauses automatic locking and screen blanking")
+            disabled: !Config.utilities.cards.quickToggles
+            checked: root.isToggleOn("readingMode")
+            onToggled: root.setToggleOn("readingMode", checked)
+        }
+
+        ToggleRow {
             text: Tr.tr("Focus Mode")
             subtext: Tr.tr("Show the 25-minute focus toggle")
             disabled: !Config.utilities.cards.quickToggles
@@ -135,11 +150,43 @@ PageBase {
         }
 
         ToggleRow {
+            text: Tr.tr("ChatGPT only")
+            subtext: Tr.tr("Show the toggle that blocks other new app windows")
+            disabled: !Config.utilities.cards.quickToggles
+            checked: root.isToggleOn("chatgptOnly")
+            onToggled: root.setToggleOn("chatgptOnly", checked)
+        }
+
+        ToggleRow {
+            text: Tr.tr("Cleaning Mode")
+            subtext: Tr.tr("Show the shortcut to pause keyboard input for 60 seconds")
+            disabled: !Config.utilities.cards.quickToggles
+            checked: root.isToggleOn("cleaningMode")
+            onToggled: root.setToggleOn("cleaningMode", checked)
+        }
+
+        ToggleRow {
+            text: Tr.tr("Displays")
+            subtext: Tr.tr("Show shortcut to display settings")
+            disabled: !Config.utilities.cards.quickToggles
+            checked: root.isToggleOn("displays")
+            onToggled: root.setToggleOn("displays", checked)
+        }
+
+        ToggleRow {
             text: Tr.tr("Battery Saver")
             subtext: Tr.tr("Show the toggle for pausing Keep Awake and the wallpaper visualiser")
             disabled: !Config.utilities.cards.quickToggles
             checked: root.isToggleOn("batterySaver")
             onToggled: root.setToggleOn("batterySaver", checked)
+        }
+
+        ToggleRow {
+            text: Tr.tr("Battery Conservation")
+            subtext: Tr.tr("Show the toggle for Lenovo's battery charge limit")
+            disabled: !Config.utilities.cards.quickToggles
+            checked: root.isToggleOn("batteryConservation")
+            onToggled: root.setToggleOn("batteryConservation", checked)
         }
 
         ToggleRow {

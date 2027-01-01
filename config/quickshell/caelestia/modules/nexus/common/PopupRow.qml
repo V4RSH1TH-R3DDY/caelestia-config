@@ -1,9 +1,10 @@
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
+import Caelestia
 import Caelestia.Config
+import Caelestia.Scheme
 import qs.components
-import qs.services
 import qs.modules.drawers
 import qs.modules.nexus.common
 
@@ -39,7 +40,7 @@ ConnectedRect {
         MaterialIcon {
             id: icon
 
-            color: Colours.palette.m3onSurfaceVariant
+            color: Colours.palette.onSurfaceVariant
             fontStyle: Tokens.font.icon.medium
         }
 
@@ -60,7 +61,7 @@ ConnectedRect {
 
                 Layout.fillWidth: true
                 visible: text
-                color: Colours.palette.m3outline
+                color: Colours.palette.outline
                 font: Tokens.font.label.small
                 elide: Text.ElideRight
                 animate: true
@@ -103,18 +104,18 @@ ConnectedRect {
                     id: popup
 
                     x: {
-                        tWatcher.transform;
+                        CUtils.dependency(tWatcher.transform);
                         return triggerArea.mapToItem(area.parent, 0, 0).x;
                     }
                     y: {
-                        tWatcher.transform;
+                        CUtils.dependency(tWatcher.transform);
                         return triggerArea.mapToItem(area.parent, 0, 0).y;
                     }
                     padding: Tokens.padding.small
                     content: root.content
                     pressOverride: stateLayer.pressed
                     hoverOverride: stateLayer.containsMouse
-                    color: open || hovered || stateLayer.containsMouse ? Colours.palette.m3secondaryContainer : Colours.palette.m3surfaceContainerHighest
+                    color: open || hovered || stateLayer.containsMouse ? Colours.palette.secondaryContainer : Colours.palette.surfaceContainerHighest
                 }
             }
         }

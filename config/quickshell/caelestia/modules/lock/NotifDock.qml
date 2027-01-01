@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 
+import Caelestia.Scheme
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
@@ -17,7 +18,7 @@ ColumnLayout {
         const apps = new Map();
         if (Config.lock.hideNotifs)
             return [];
-        for (const notification of Notifs.notClosed) {
+        for (const notification of Notifs.list) {
             const name = notification.appName;
             const group = apps.get(name) ?? { count: 0, icon: "" };
             group.count++;
@@ -35,7 +36,7 @@ ColumnLayout {
     StyledText {
         Layout.fillWidth: true
         text: Tr.tr("Notifications")
-        color: Colours.palette.m3outline
+        color: Colours.palette.outline
         font: Tokens.font.mono.builders.small.weight(Font.Medium).build()
     }
 
@@ -43,7 +44,7 @@ ColumnLayout {
         Layout.fillWidth: true
         visible: root.unreadByApp.length === 0
         text: Config.lock.hideNotifs ? Tr.tr("Unlock for notifications") : Tr.tr("No notifications")
-        color: Colours.palette.m3onSurfaceVariant
+        color: Colours.palette.onSurfaceVariant
         wrapMode: Text.Wrap
     }
 
@@ -61,7 +62,7 @@ ColumnLayout {
 
             width: ListView.view.width
             implicitHeight: iconRow.implicitHeight + Tokens.padding.medium * 2
-            color: Colours.tPalette.m3surfaceContainerHigh
+            color: Colours.tPalette.surfaceContainerHigh
 
             RowLayout {
                 id: iconRow
